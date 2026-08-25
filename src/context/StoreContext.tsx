@@ -77,11 +77,11 @@ interface StoreContextType {
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'khebab_haven_products_v2',
-  CART: 'khebab_haven_cart_v2',
-  ORDERS: 'khebab_haven_orders_v2',
-  USER: 'khebab_haven_user_v2',
-  SETTINGS: 'khebab_haven_settings_v2',
+  PRODUCTS: 'khebab_haven_products_v3',
+  CART: 'khebab_haven_cart_v3',
+  ORDERS: 'khebab_haven_orders_v3',
+  USER: 'khebab_haven_user_v3',
+  SETTINGS: 'khebab_haven_settings_v3',
 };
 
 // Cross-tab broadcast channel

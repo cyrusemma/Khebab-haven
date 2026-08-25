@@ -10,7 +10,7 @@ export const CheckoutPage: React.FC = () => {
   const [fullName, setFullName] = useState(user.name || '');
   const [phoneNumber, setPhoneNumber] = useState(user.phone || '');
   const [orderType, setOrderType] = useState<OrderType>('delivery');
-  const [deliveryAddress, setDeliveryAddress] = useState('Block 4, Airport Residential Area, Accra');
+  const [deliveryAddress, setDeliveryAddress] = useState('Room B12, P3 Hostel, KNUST, Kumasi');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('momo');
   const [momoProvider, setMomoProvider] = useState<'mtn' | 'telecel' | 'at'>('mtn');
   const [specialNotes, setSpecialNotes] = useState('');
@@ -162,14 +162,14 @@ export const CheckoutPage: React.FC = () => {
           {orderType === 'delivery' ? (
             <div className="mt-stack-sm">
               <label className="block text-[11px] font-label-sm text-on-surface-variant mb-1 font-semibold">
-                Delivery Address in Accra *
+                Delivery Address (KNUST / Kumasi) *
               </label>
               <input
                 type="text"
                 required
                 value={deliveryAddress}
                 onChange={(e) => setDeliveryAddress(e.target.value)}
-                placeholder="e.g. House No 14, Airport Residential Area, Accra"
+                placeholder="e.g. Room B12, P3 Hostel, KNUST, Kumasi"
                 className="w-full bg-[#1A1A1A] border border-outline-variant rounded-lg p-3 text-on-surface text-sm focus:border-primary-container focus:outline-none transition-colors"
               />
             </div>

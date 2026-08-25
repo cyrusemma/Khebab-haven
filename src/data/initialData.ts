@@ -156,7 +156,7 @@ export const INITIAL_USER: UserProfile = {
   email: 'kwame.m@example.com',
   avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuALiXbgGdJ4bNY9EAQpoK0uIptPSKGDD1O3fuvhqqSCuWDn5_xOc97R7nvfZ0AivvKpEWBmpzJhnr4L1iyG_ELnUOSgefJ6yFXaZ2SbXGjduo21rzS8l6cxxX1t2GLfEvQnvXYZEwbvfJR-HaWIL3GpnaALHd-U9f2L7UVqHBJSu42EQ7uVINGlrRiANf3tJOu-Nv_zDuDrVKp4lOGg7D_uUZUtj0MH9nqA4v1UDX4FMEDz7mY_HY4t',
   rewardPoints: 1240,
-  branch: 'Accra Central'
+  branch: 'KNUST, Kumasi'
 };
 
 export const INITIAL_BUSINESS_SETTINGS: BusinessSettings = {
@@ -165,8 +165,8 @@ export const INITIAL_BUSINESS_SETTINGS: BusinessSettings = {
   closingTime: '02:00',
   closureMessage: 'The grill is resting. We fire up hot coals daily from 4:00 PM to 2:00 AM.',
   deliveryFee: 5,
-  branchName: 'Accra Central',
-  branchAddress: '123 Grill Street, Flavor District, Accra',
+  branchName: 'KNUST Campus',
+  branchAddress: 'Close to P3 Hostel, KNUST, Kumasi',
   isSoundEnabled: true
 };
 
@@ -187,7 +187,7 @@ export const INITIAL_ORDERS: Order[] = [
     customer: {
       name: 'Kwame Mensah',
       phone: '+233 55 123 4567',
-      deliveryAddress: 'Block 4, Airport Residential Area, Accra',
+      deliveryAddress: 'Room B12, P3 Hostel, KNUST, Kumasi',
       notes: 'Please add extra suya pepper in separate foil.'
     },
     items: [
