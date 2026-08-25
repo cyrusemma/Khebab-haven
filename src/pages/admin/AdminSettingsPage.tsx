@@ -139,7 +139,7 @@ export const AdminSettingsPage: React.FC = () => {
 
           <div>
             <label className="block text-xs font-label-sm text-on-surface mb-1 font-semibold">
-              Branch Physical Address (Accra)
+              Branch Physical Address (KNUST, Kumasi)
             </label>
             <input
               type="text"

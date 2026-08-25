@@ -236,7 +236,7 @@ export const ProfileOrdersPage: React.FC = () => {
           <div className="p-4 hover:bg-surface-variant transition-colors border-b border-surface-variant flex items-center justify-between cursor-pointer">
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-on-surface-variant text-[20px]">location_on</span>
-              <span className="font-body-md text-sm text-on-surface">Saved Addresses (Accra)</span>
+              <span className="font-body-md text-sm text-on-surface">Saved Addresses (KNUST, Kumasi)</span>
             </div>
             <span className="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
           </div>

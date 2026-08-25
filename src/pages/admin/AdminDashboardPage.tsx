@@ -38,7 +38,7 @@ export const AdminDashboardPage: React.FC = () => {
             Dashboard Overview
           </h1>
           <p className="text-on-surface-variant font-body-md text-xs sm:text-sm mt-0.5">
-            Real-time live performance • Accra Central Branch
+            Real-time live performance • KNUST Campus Branch (Near P3 Hostel)
           </p>
         </div>
 

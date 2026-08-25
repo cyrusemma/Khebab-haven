@@ -156,10 +156,10 @@ export const TrackOrderPage: React.FC = () => {
               </span>
               <div>
                 <p className="font-headline-md text-xs font-bold text-on-surface">
-                  {activeOrder.orderType === 'delivery' ? 'Accra Delivery Route' : 'Accra Central Hub Pickup'}
+                  {activeOrder.orderType === 'delivery' ? 'KNUST Campus Route' : 'KNUST Hub Pickup (Near P3)'}
                 </p>
                 <p className="font-label-sm text-[10px] text-on-surface-variant truncate max-w-[200px]">
-                  {activeOrder.customer.deliveryAddress || '123 Grill Street'}
+                  {activeOrder.customer.deliveryAddress || 'Close to P3 Hostel, KNUST, Kumasi'}
                 </p>
               </div>
             </div>
@@ -283,7 +283,7 @@ export const TrackOrderPage: React.FC = () => {
 
             <div className="text-center pb-4 border-b border-outline-variant/40">
               <h3 className="font-headline-md text-xl font-extrabold text-primary-container">Khebab Haven Ghana</h3>
-              <p className="font-body-md text-xs text-on-surface-variant mt-1">123 Grill Street, Accra Central</p>
+              <p className="font-body-md text-xs text-on-surface-variant mt-1">Close to P3 Hostel, KNUST, Kumasi</p>
               <p className="font-label-sm text-xs font-bold text-on-surface mt-2">Receipt #{activeOrder.orderNumber}</p>
             </div>
 
