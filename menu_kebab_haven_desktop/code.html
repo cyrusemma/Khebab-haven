@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu - Kebab Haven</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Sora:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "on-secondary-fixed": "#2d1600",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-fixed-variant": "#852400",
+                        "on-secondary-container": "#633700",
+                        "background": "#131313",
+                        "inverse-primary": "#ae3200",
+                        "on-primary-container": "#521300",
+                        "error-container": "#93000a",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed": "#ffdcbf",
+                        "on-tertiary-fixed-variant": "#454744",
+                        "surface-tint": "#ffb59e",
+                        "on-error": "#690005",
+                        "surface": "#131313",
+                        "surface-bright": "#393939",
+                        "on-tertiary-fixed": "#1a1c19",
+                        "on-primary-fixed": "#3a0b00",
+                        "tertiary": "#c6c7c2",
+                        "on-tertiary-container": "#282a27",
+                        "surface-variant": "#353534",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed-variant": "#6a3b00",
+                        "on-surface-variant": "#e6beb2",
+                        "on-tertiary": "#2f312e",
+                        "outline": "#ad897e",
+                        "tertiary-fixed-dim": "#c6c7c2",
+                        "on-surface": "#e5e2e1",
+                        "tertiary-container": "#90918d",
+                        "error": "#ffb4ab",
+                        "surface-container": "#201f1f",
+                        "primary-container": "#ff571a",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#ffdbd0",
+                        "secondary": "#ffbc7c",
+                        "secondary-container": "#fe9400",
+                        "secondary-fixed-dim": "#ffb874",
+                        "on-secondary": "#4b2800",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "primary-fixed-dim": "#ffb59e",
+                        "on-primary": "#5e1700",
+                        "tertiary-fixed": "#e3e3de",
+                        "surface-container-high": "#2a2a2a",
+                        "primary": "#ffb59e",
+                        "outline-variant": "#5c4037"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "gutter": "16px",
+                        "container-margin-dt": "80px",
+                        "container-margin-mb": "16px",
+                        "stack-md": "24px",
+                        "stack-sm": "8px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "button-text": ["Sora"],
+                        "display-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "button-text": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-hidden flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin-mb md:px-container-margin-dt h-16 bg-background border-b border-outline-variant flat no shadows">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:text-primary transition-colors duration-200" style="font-variation-settings: 'FILL' 0;">location_on</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary-container">Kebab Haven</h1>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden md:flex gap-8">
+<!-- Navigation Items could go here if needed in top bar, but we rely on bottom nav for main routing and drawer for seller, user wants menu page -->
+<a class="text-on-surface-variant font-medium font-label-sm text-label-sm hover:text-primary transition-colors duration-200" href="#">Home</a>
+<a class="text-primary font-bold font-label-sm text-label-sm scale-95 transition-transform" href="#">Menu</a>
+<a class="text-on-surface-variant font-medium font-label-sm text-label-sm hover:text-primary transition-colors duration-200" href="#">Orders</a>
+<a class="text-on-surface-variant font-medium font-label-sm text-label-sm hover:text-primary transition-colors duration-200" href="#">Profile</a>
+</nav>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:text-primary transition-colors duration-200" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+</div>
+</header>
+<div class="flex flex-1 pt-16 overflow-hidden">
+<!-- Sidebar Categories (Desktop) -->
+<aside class="hidden lg:flex flex-col w-64 bg-surface-container-low border-r border-outline-variant h-full overflow-y-auto shrink-0 px-4 py-8">
+<h2 class="font-headline-md text-headline-md text-primary mb-6 px-4">Categories</h2>
+<nav class="flex flex-col gap-2">
+<a class="bg-primary-container text-on-primary-container rounded-lg px-4 py-3 flex items-center justify-between font-label-sm text-label-sm" href="#">
+<span>All</span>
+<span class="bg-surface-dim px-2 py-1 rounded-full text-xs">24</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant transition-colors rounded-lg px-4 py-3 flex items-center justify-between font-label-sm text-label-sm" href="#">
+<span>Chicken</span>
+<span class="bg-surface px-2 py-1 rounded-full text-xs">8</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant transition-colors rounded-lg px-4 py-3 flex items-center justify-between font-label-sm text-label-sm" href="#">
+<span>Sausage</span>
+<span class="bg-surface px-2 py-1 rounded-full text-xs">4</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant transition-colors rounded-lg px-4 py-3 flex items-center justify-between font-label-sm text-label-sm" href="#">
+<span>Gizzard</span>
+<span class="bg-surface px-2 py-1 rounded-full text-xs">3</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant transition-colors rounded-lg px-4 py-3 flex items-center justify-between font-label-sm text-label-sm" href="#">
+<span>Mixed</span>
+<span class="bg-surface px-2 py-1 rounded-full text-xs">5</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant transition-colors rounded-lg px-4 py-3 flex items-center justify-between font-label-sm text-label-sm" href="#">
+<span>Combos</span>
+<span class="bg-surface px-2 py-1 rounded-full text-xs">2</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant transition-colors rounded-lg px-4 py-3 flex items-center justify-between font-label-sm text-label-sm" href="#">
+<span>Drinks</span>
+<span class="bg-surface px-2 py-1 rounded-full text-xs">2</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background">
+<!-- Search & Filters -->
+<div class="p-6 md:p-container-margin-dt border-b border-surface-container shrink-0">
+<div class="max-w-3xl flex gap-4">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-high border border-outline-variant rounded-xl py-3 pl-12 pr-4 text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all placeholder:text-on-surface-variant font-body-md text-body-md" placeholder="Search menu..." type="text"/>
+</div>
+<button class="lg:hidden bg-surface-container-high border border-outline-variant p-3 rounded-xl hover:bg-surface-variant transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Food Grid -->
+<div class="flex-1 overflow-y-auto p-6 md:p-container-margin-dt hide-scroll">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-stack-md pb-24 md:pb-0">
+<!-- Card 1 -->
+<div class="bg-[#121212] border border-outline-variant/30 rounded-xl overflow-hidden group hover:border-primary-container/50 transition-colors flex flex-col">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up, high-resolution shot of freshly grilled chicken kebabs on a skewer, glistening with a spicy red glaze. The background is dark, moody, with out-of-focus glowing charcoal embers suggesting a hot, urban street-food grill. The lighting is warm and dramatic, highlighting the texture and charred edges of the meat." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP-jJKsP-DD2IuV7NAoQPl_LJ0R4HzNHGLK4rOEcuwGT-UNsnkDp3vuaKxOcqWxqq4jese3GSYlZ6e-l-bLZrWO64wwmxnjcgB7DyQbS-KZROpOmgZmk4u6belAKVWTUlPWd1NAUEHBu0hLFNDxq0aQkb9INgLonE4Vht07xFOH5c1ZY1PSTOZwtYJHhZEwEXwTaba2O-dHyOxRJKSBRUqX5gtpgzvTsNfxV-UBjMD_sciuSJP94nv"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#121212] to-transparent"></div>
+<span class="absolute top-4 left-4 bg-surface-container-low/80 backdrop-blur-sm px-3 py-1 rounded-full font-label-sm text-label-sm text-primary uppercase border border-outline-variant/50">Popular</span>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Spicy Chicken Suya</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Tender chunks of chicken marinated in our secret spicy peanut blend, grilled to smoky perfection.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary-container">GH₵ 45</span>
+<button class="bg-primary-container text-[#fff] font-button-text text-button-text px-6 py-2 rounded-lg hover:bg-inverse-primary transition-colors flex items-center gap-2">
+<span>Add</span>
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-[#121212] border border-outline-variant/30 rounded-xl overflow-hidden group hover:border-primary-container/50 transition-colors flex flex-col">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Succulent beef sausage kebabs char-grilled on metal skewers. The shot is taken in a dark kitchen setting with moody, low-key lighting. Hints of smoke rise from the hot sausages. The color palette emphasizes the rich, dark browns of the meat and the warm orange glow of distant fire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbYEEOH1wVcVj6eqvnAdfGjnmQ5YaUqi8DM8McY0XRbNfWHr1o0Y4DESredLqo9DjHHUbeP7mtUYbSxw_GGmxR2-ttey7n0xbihX8KOWrkQ04PtFARVfWJhHYlvJylXLSTt2Yv_cpFR16rDwankQ60JAB7rV1iBNdxiIs8F803ITrsxbg_DmxuWotCQniBrGQLJi67mjD5kSQyMqVxJLc_QJ53GmGRFR2Aor_d_J7HIqGRa56eFfzf"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#121212] to-transparent"></div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Smoked Beef Sausage</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Premium beef sausages with a rich, smoky flavor profile, dusted with dry rub.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary-container">GH₵ 35</span>
+<button class="bg-primary-container text-[#fff] font-button-text text-button-text px-6 py-2 rounded-lg hover:bg-inverse-primary transition-colors flex items-center gap-2">
+<span>Add</span>
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-[#121212] border border-outline-variant/30 rounded-xl overflow-hidden group hover:border-primary-container/50 transition-colors flex flex-col">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vibrant platter of mixed meat kebabs featuring chicken, beef, and gizzard, garnished with fresh sliced onions and hot peppers. Set against a sleek, dark slate surface. The lighting is crisp, highlighting the juicy textures and vibrant reds and greens of the garnish, contrasting with the dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoo_LNNI9EZk1iv4LdeVxXjODdShhvZFtxk9S5qjQRmJFKEaKH6v6dbmG_3hejUteC8JeHhTqVrrAU7z6cxp-IvkjoYAaV0EGzXShurLUMNmeXE3FEcPraYwsd74BhaxdPdYvsUrlIk-5Gz9O_dSkAW0A69anwvOi1az0cY9eB1XbXEhBdUvLie3SkJHge2RngVUJCIuC5MAlvx4HfdaKOdHd90FaPHLKKYwegCbGYkD64bqjSkRZK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#121212] to-transparent"></div>
+<span class="absolute top-4 left-4 bg-secondary-container/20 px-3 py-1 rounded-full font-label-sm text-label-sm text-secondary uppercase border border-secondary/30">Combo</span>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">The Haven Mixed Platter</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Can't decide? Get a taste of everything. Chicken, sausage, and gizzard mixed skewers.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary-container">GH₵ 120</span>
+<button class="bg-primary-container text-[#fff] font-button-text text-button-text px-6 py-2 rounded-lg hover:bg-inverse-primary transition-colors flex items-center gap-2">
+<span>Add</span>
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-[#121212] border border-outline-variant/30 rounded-xl overflow-hidden group hover:border-primary-container/50 transition-colors flex flex-col">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Crispy, perfectly grilled chicken gizzards on a stick, heavily spiced with a dark, rich dry rub. Photographed in a high-contrast, dark kitchen environment. A subtle trail of steam rises from the hot meat, illuminated by warm, directional lighting from the side, emphasizing texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvDkIMwo5TcZwLem0ECtsGKYKBMLPMWWT6GpYUHAc0xWmqdapRcZupSTXnZ0ghh3IGxsOADM9wgyEuzFOGUajX8ninDM_24-PCMUrLyeTKzXxlf8Fl_QivVfjJDZoP9o9BP5l-EBwXK00cY3R9ZHR0p4AD8nOiamHNS_4kvy36geTfY8Tpxx0y3L-dsfbN26l4HVeiBjbl2stQbuvu4seommSnC9ssQFYFVqXR9zww2fgxQZB0bjsc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#121212] to-transparent"></div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Peppered Gizzard</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Chewy, flavorful gizzard skewers generously coated in our fiery pepper mix.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary-container">GH₵ 30</span>
+<button class="bg-primary-container text-[#fff] font-button-text text-button-text px-6 py-2 rounded-lg hover:bg-inverse-primary transition-colors flex items-center gap-2">
+<span>Add</span>
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Cart Drawer (Desktop) -->
+<aside class="hidden xl:flex flex-col w-96 bg-surface-container-low border-l border-outline-variant h-full shadow-[-8px_0_24px_rgba(0,0,0,0.5)] shrink-0 z-30">
+<div class="p-6 border-b border-surface-container flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+                    Your Cart
+                </h2>
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-sm text-label-sm">3 items</span>
+</div>
+<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6 hide-scroll">
+<!-- Cart Item 1 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="Small thumbnail image of spicy chicken suya skewers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeg3jsVYLelSm_7u99A_3bkqj6lIgtNdogHU4PrXwoCNsRGBjPnABT4l_i4Ak_xAOtZs_f6mth9fxi9163odt4Pe4g4FRQfwUFSNh0lWYQzdLaj4wSB6z6fu34ZlysGMbX6ywmFbAtp6-dOHhVfOx3l0z0GiansIvZhLC1uc0WqjrtX_h3Q04FrUw1jKlyEia_N_QhLfgupIuZrojzF9OnJ3V1facWsFpzotw-YZaRgeEy5fkbYbcl"/>
+</div>
+<div class="flex-1 flex flex-col">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold line-clamp-1">Spicy Chicken Suya</h4>
+<span class="font-body-md text-body-md text-primary-container mt-1">GH₵ 90</span>
+<div class="flex items-center gap-3 mt-auto">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-body-md text-body-md">2</span>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="Small thumbnail image of peppered gizzard skewers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlZXOCSeJ5KZSLPM5wMOBYYHBfFM_kfCz5XCyqEZPjy3c2UiUzXI3whvkPjIlJ0vRhfQ5k-mA8Xmz-RosCHQmyw1IJwjLmvHp_mpq3q1d2w5KAz_hKueC_sGHhTSFf6JzIMe-FyoioarygFEVOZ1QPf-2_nP2EnLyI4cQ0WYaSy8lhiTj_gyZSR59AAN2oQlSIM42dvmiFecT4RmwO3izLu7aOlWwbd1Yf6zgicMCUHxIvyU__Udi2"/>
+</div>
+<div class="flex-1 flex flex-col">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold line-clamp-1">Peppered Gizzard</h4>
+<span class="font-body-md text-body-md text-primary-container mt-1">GH₵ 30</span>
+<div class="flex items-center gap-3 mt-auto">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-body-md text-body-md">1</span>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container-highest border-t border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<span class="font-body-lg text-body-lg text-on-surface-variant">Subtotal</span>
+<span class="font-headline-md text-headline-md text-on-surface">GH₵ 120</span>
+</div>
+<button class="w-full bg-primary-container text-[#fff] font-button-text text-button-text py-4 rounded-xl hover:bg-inverse-primary transition-colors uppercase tracking-wider">
+                    Proceed to Checkout
+                </button>
+</div>
+</aside>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center py-2 px-4 md:hidden bg-surface-container border-t border-outline-variant backdrop-blur-md rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-50 hover:bg-surface-variant rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary-container font-bold scale-95 transition-transform bg-surface-variant/50 rounded-lg p-2" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-label-sm text-label-sm">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-50 hover:bg-surface-variant rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-50 hover:bg-surface-variant rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>
