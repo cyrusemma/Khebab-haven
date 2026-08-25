@@ -3,6 +3,7 @@ import { useStore } from '../../context/StoreContext';
 import { OrderType, PaymentMethod } from '../../types';
 import { formatPrice } from '../../utils/formatters';
 import confetti from 'canvas-confetti';
+import { LocationMapCard } from '../../components/common/LocationMapCard';
 
 export const CheckoutPage: React.FC = () => {
   const { cart, cartSubtotal, settings, user, placeOrder, setActiveView } = useStore();
@@ -174,8 +175,25 @@ export const CheckoutPage: React.FC = () => {
               />
             </div>
           ) : (
-            <div className="mt-3 p-3 rounded-lg bg-surface-container border border-outline-variant/30 text-xs text-on-surface-variant">
-              📍 <strong>Pickup Location:</strong> {settings.branchAddress}
+            <div className="mt-4 flex flex-col gap-2.5">
+              <div className="p-3 rounded-lg bg-surface-container border border-outline-variant/30 text-xs text-on-surface-variant flex items-center justify-between">
+                <span>📍 <strong>Pickup Hub:</strong> {settings.branchAddress}</span>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.branchAddress || 'P3 Hostel, KNUST, Kumasi')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:text-primary-container font-bold text-xs flex items-center gap-1 underline"
+                >
+                  <span>Google Maps</span>
+                  <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+                </a>
+              </div>
+              <LocationMapCard
+                title="KNUST Pickup Point"
+                subtitle={settings.branchAddress}
+                query={settings.branchAddress}
+                compact={true}
+              />
             </div>
           )}
         </section>

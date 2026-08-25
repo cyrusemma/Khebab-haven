@@ -31,18 +31,23 @@ export const TopAppBar: React.FC = () => {
     <header className="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin-mb md:px-container-margin-dt h-16 bg-surface-container-low border-b border-outline-variant backdrop-blur-md">
       {/* Left: Location indicator & Logo */}
       <div className="flex items-center gap-3">
-        <button
-          onClick={() => handleNavClick('home')}
-          className="flex items-center gap-2 cursor-pointer text-primary font-bold hover:text-primary-container transition-colors duration-200"
-          title="Location"
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.branchAddress || 'P3 Hostel, KNUST, Kumasi')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-1.5 cursor-pointer bg-surface-variant/70 hover:bg-surface-variant text-primary font-bold px-2.5 py-1 rounded-full border border-outline-variant/60 transition-all hover:border-primary/40 hover:scale-105"
+          title={`View on Google Maps: ${settings.branchAddress}`}
         >
-          <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>
+          <span className="material-symbols-outlined text-primary text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>
             location_on
           </span>
-          <span className="font-label-sm text-label-sm text-on-surface hidden md:block">
+          <span className="font-label-sm text-xs text-on-surface hidden md:block">
             {settings.branchName}
           </span>
-        </button>
+          <span className="material-symbols-outlined text-[13px] text-on-surface-variant hidden lg:inline">
+            open_in_new
+          </span>
+        </a>
 
         {/* Brand Name */}
         <div

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStore } from '../../context/StoreContext';
 import { FoodCard } from '../../components/customer/FoodCard';
+import { LocationMapCard } from '../../components/common/LocationMapCard';
 
 export const HomePage: React.FC = () => {
   const { setActiveView, products, setSelectedProductForModal, settings } = useStore();
@@ -192,20 +193,53 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* 4.5. Campus Location & Google Maps Section */}
+      <section className="py-stack-lg px-container-margin-mb md:px-container-margin-dt max-w-7xl mx-auto w-full">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-2">
+          <div>
+            <div className="flex items-center gap-2 text-primary font-label-sm text-xs font-bold uppercase tracking-wider mb-1">
+              <span className="material-symbols-outlined text-[18px]">pin_drop</span>
+              <span>Find Us on KNUST Campus</span>
+            </div>
+            <h3 className="font-display-lg-mobile text-2xl md:font-display-lg md:text-3xl text-on-surface font-extrabold">
+              Pickup Hub & Live Location
+            </h3>
+          </div>
+          <p className="font-body-md text-xs sm:text-sm text-on-surface-variant max-w-md">
+            Located conveniently close to P3 Hostel on KNUST campus. Tap below to launch turn-by-turn directions directly in Google Maps.
+          </p>
+        </div>
+
+        <LocationMapCard
+          title="Khebab Haven • KNUST Grill Spot"
+          subtitle={settings.branchAddress}
+          query={`${settings.branchAddress}`}
+        />
+      </section>
+
       {/* 5. Footer */}
       <footer className="bg-surface-container-low border-t border-outline-variant py-stack-lg px-container-margin-mb md:px-container-margin-dt mt-auto">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
-          <div className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-primary text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.branchAddress || 'P3 Hostel, KNUST, Kumasi')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 group hover:opacity-90 transition-opacity cursor-pointer"
+            title="Open in Google Maps"
+          >
+            <span className="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform" style={{ fontVariationSettings: "'FILL' 1" }}>
               location_on
             </span>
             <div>
-              <h4 className="font-headline-md text-sm font-bold text-on-surface">
-                Khebab Haven • {settings.branchName}
+              <h4 className="font-headline-md text-sm font-bold text-on-surface flex items-center gap-1.5 justify-center md:justify-start">
+                <span>Khebab Haven • {settings.branchName}</span>
+                <span className="material-symbols-outlined text-xs text-primary">open_in_new</span>
               </h4>
-              <p className="font-body-md text-xs text-on-surface-variant">{settings.branchAddress}</p>
+              <p className="font-body-md text-xs text-on-surface-variant group-hover:text-primary transition-colors">
+                {settings.branchAddress} (Tap for Google Maps)
+              </p>
             </div>
-          </div>
+          </a>
 
           <div className="text-xs text-on-surface-variant">
             <p className="font-bold text-on-surface">Hours of Operation</p>

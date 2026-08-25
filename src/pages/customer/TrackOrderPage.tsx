@@ -124,7 +124,15 @@ export const TrackOrderPage: React.FC = () => {
         </div>
 
         {/* Map / Route Illustration Card */}
-        <div className="bg-surface-container rounded-2xl border border-surface-variant h-56 md:h-auto overflow-hidden relative shadow-lg flex flex-col justify-end p-5">
+        <div
+          onClick={() => {
+            const mapQuery = activeOrder.orderType === 'delivery'
+              ? (activeOrder.customer.deliveryAddress || 'KNUST, Kumasi')
+              : 'P3 Hostel, KNUST, Kumasi';
+            window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`, '_blank', 'noopener,noreferrer');
+          }}
+          className="bg-surface-container rounded-2xl border border-surface-variant h-56 md:h-auto min-h-[220px] overflow-hidden relative shadow-lg flex flex-col justify-between p-4 cursor-pointer group hover:border-primary/50 transition-all"
+        >
           {/* Stylized dark map backdrop */}
           <div className="absolute inset-0 bg-[#161616] flex items-center justify-center">
             {/* SVG Dark Mode Map Graphics */}
@@ -149,6 +157,15 @@ export const TrackOrderPage: React.FC = () => {
             </svg>
           </div>
 
+          {/* Top Google Maps Pill */}
+          <div className="relative z-10 self-end">
+            <span className="inline-flex items-center gap-1.5 bg-black/80 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/20 shadow-md group-hover:border-primary group-hover:bg-primary/20 group-hover:text-primary-container transition-all">
+              <span>Open in Google Maps</span>
+              <span className="material-symbols-outlined text-[13px]">open_in_new</span>
+            </span>
+          </div>
+
+          {/* Bottom Route / Location Info */}
           <div className="relative z-10 bg-surface-container-low/90 backdrop-blur-md p-3.5 rounded-xl border border-outline-variant/40 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <span className="material-symbols-outlined text-primary-container text-[22px]">
