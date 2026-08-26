@@ -9,11 +9,11 @@ export const MenuPage: React.FC = () => {
 
   const categories = [
     { id: 'all', label: 'All' },
+    { id: 'beef', label: 'Cow Meat & Beef' },
     { id: 'chicken', label: 'Chicken' },
-    { id: 'beef', label: 'Beef' },
     { id: 'sausage', label: 'Sausage' },
     { id: 'gizzard', label: 'Gizzard' },
-    { id: 'combos', label: 'Combos' },
+    { id: 'combos', label: 'Combos & 4-in-1' },
     { id: 'sides', label: 'Sides' },
     { id: 'drinks', label: 'Drinks' }
   ];
@@ -57,7 +57,7 @@ export const MenuPage: React.FC = () => {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search for chicken, suya, sausage, gizzard..."
+            placeholder="Search for cow meat, chicken, sausage, gizzard, 50 cedi combo..."
             className="w-full bg-[#1A1A1A] border border-surface-variant rounded-xl py-3.5 pl-12 pr-10 text-on-background focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors placeholder-on-surface-variant font-body-md text-sm sm:text-base"
           />
           {searchQuery && (

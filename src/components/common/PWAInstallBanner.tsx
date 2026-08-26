@@ -44,7 +44,7 @@ export const PWAInstallBanner: React.FC = () => {
           <span className="material-symbols-outlined">install_mobile</span>
         </div>
         <div>
-          <h4 className="font-button-text text-sm text-on-surface font-bold">Install Khebab Haven App</h4>
+          <h4 className="font-button-text text-sm text-on-surface font-bold">Install The Joint Khebab App</h4>
           <p className="font-body-md text-xs text-on-surface-variant">Order faster & get live grill updates</p>
         </div>
       </div>

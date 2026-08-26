@@ -10,7 +10,7 @@ interface LocationMapCardProps {
 }
 
 export const LocationMapCard: React.FC<LocationMapCardProps> = ({
-  title = 'Khebab Haven Location',
+  title = 'The Joint Khebab Location',
   subtitle = 'Close to P3 Hostel, KNUST, Kumasi',
   query = 'P3 Hostel, KNUST, Kumasi',
   mapsUrl = 'https://maps.app.goo.gl/uYhgve5txNbswnwCA',
@@ -117,7 +117,7 @@ export const LocationMapCard: React.FC<LocationMapCardProps> = ({
                   </div>
                   <div>
                     <p className="font-button-text text-xs text-on-surface font-bold">
-                      Khebab Haven • P3 Hostel, KNUST
+                      The Joint Khebab • P3 Hostel, KNUST
                     </p>
                     <p className="text-[11px] text-on-surface-variant">
                       Click for live directions, ETA & satellite view

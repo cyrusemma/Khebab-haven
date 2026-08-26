@@ -92,8 +92,45 @@ export const INITIAL_PRODUCTS: Product[] = [
     ]
   },
   {
+    id: 'prod-cow-meat-khebab',
+    name: 'Spicy Cow Meat Khebab',
+    category: 'beef',
+    description: 'Charcoal-grilled tender local cow meat seasoned in our traditional suya spice rub and slow-seared over glowing hardwood coals.',
+    basePrice: 10,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCZk4acBnjuzzRHtPz0_GoX6GCmSYtOm6ymzZvqCS4n5PjqoiTFrg3WQRVETnALL6sjfBm8Ukr4mjFQn0WrvVNGGnoAUhDKJTRuj1F72KuPX5SYmCjQnCeCDWQ-tg2pt2O-RQt3ATbfYX5lWH5tR8VyaiWU1_Py-LbaJRxfvbiytkQ2UiBFq_BWV0-bbJHJXd6yZpirzRQqQj6rZ0LCy2B-OEsl4hc_L0g6w1kqO4b2FmFxydhFhkYD',
+    imageAlt: 'Sizzling spicy cow meat khebab skewer over hot charcoal fire',
+    isAvailable: true,
+    isPopular: true,
+    isSpecial: true,
+    prepTimeMinutes: 15,
+    availableSpiceLevels: ['mild', 'medium', 'hot'],
+    availableExtras: [
+      { id: 'ext-pepper', name: 'Extra Suya Spice Powder', price: 1 },
+      { id: 'ext-onions', name: 'Extra Fresh Red Onions', price: 1 }
+    ]
+  },
+  {
+    id: 'prod-joint-mega-combo',
+    name: 'The Joint 4-in-1 Mega Combo',
+    category: 'combos',
+    description: 'The ultimate client special! Satisfy your cravings with Cow Meat, Smoked Beef Sausage, Tender Chicken, and Peppered Gizzard — all charcoal-grilled for just GH₵ 50.',
+    basePrice: 50,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDYw_ptDuM0BGmmVamLPtuhLVMLu80ZIGyRi9_mHiIb7m-mo5HX1YUBir40u_HQvhI6BfW3J9qYLkRq9L38yMSTX06F6XFTdMqNfWRO0ANFW3BtcyDGsMZPJKy8UKNoRdINbFAhTMZjJo30kbs_UxOgi9SUXTiCysb9eP2J1ryjfGRF87X7vIwBAMkqwmvYbubUw6pFpb_ocodaCBi99njKwLWRHCN3mDpRFFfgPgc1aWRkKKxKVZn0',
+    imageAlt: 'The Joint 4-in-1 Mega Combo with cow meat, sausage, chicken, and gizzard on a serving platter',
+    isAvailable: true,
+    isPopular: true,
+    isSpecial: true,
+    prepTimeMinutes: 20,
+    availableSpiceLevels: ['mild', 'medium', 'hot'],
+    availableExtras: [
+      { id: 'ext-sobolo', name: 'Add Chilled Sobolo Drink', price: 5 },
+      { id: 'ext-yam', name: 'Add Fried Yam Portion', price: 5 },
+      { id: 'ext-jollof', name: 'Add Jollof Rice Portion', price: 10 }
+    ]
+  },
+  {
     id: 'prod-haven-platter',
-    name: 'The Haven Mixed Khebab Platter',
+    name: 'The Joint Special Mixed Platter',
     category: 'combos',
     description: 'The ultimate charcoal feast! Chicken khebabs, smoked beef sausages, and peppered gizzards served with fried yam and shito.',
     basePrice: 35,

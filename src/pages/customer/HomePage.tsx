@@ -38,7 +38,7 @@ export const HomePage: React.FC = () => {
           </h1>
 
           <p className="font-body-lg text-sm sm:text-base md:text-lg text-on-surface-variant max-w-xl">
-            Authentic Ghanaian street food, glazed chicken suya, and beef khebabs, slow-grilled over hardwood coals.
+            Authentic Ghanaian street food, spicy cow meat, glazed chicken suya, and 4-in-1 combos slow-grilled over hardwood coals.
           </p>
 
           <div className="flex flex-row gap-3 sm:gap-4 mt-2">
@@ -102,13 +102,13 @@ export const HomePage: React.FC = () => {
             <FoodCard key={prod.id} product={prod} />
           ))}
 
-          {/* Grand Feast Banner Card */}
+          {/* 4-in-1 Combo Featured Banner Card */}
           <div
             onClick={() => {
-              const combo = products.find((p) => p.category === 'combos') || products[0];
+              const combo = products.find((p) => p.id === 'prod-joint-mega-combo') || products.find((p) => p.category === 'combos') || products[0];
               setSelectedProductForModal(combo);
             }}
-            className="md:col-span-2 lg:col-span-2 relative rounded-2xl overflow-hidden border border-outline-variant group cursor-pointer h-72 md:h-80"
+            className="md:col-span-2 lg:col-span-2 relative rounded-2xl overflow-hidden border border-primary-container/40 group cursor-pointer h-72 md:h-80 shadow-2xl"
           >
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
@@ -116,21 +116,21 @@ export const HomePage: React.FC = () => {
                 backgroundImage: `url('https://lh3.googleusercontent.com/aida-public/AB6AXuDYw_ptDuM0BGmmVamLPtuhLVMLu80ZIGyRi9_mHiIb7m-mo5HX1YUBir40u_HQvhI6BfW3J9qYLkRq9L38yMSTX06F6XFTdMqNfWRO0ANFW3BtcyDGsMZPJKy8UKNoRdINbFAhTMZjJo30kbs_UxOgi9SUXTiCysb9eP2J1ryjfGRF87X7vIwBAMkqwmvYbubUw6pFpb_ocodaCBi99njKwLWRHCN3mDpRFFfgPgc1aWRkKKxKVZn0')`
               }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
             <div className="absolute bottom-0 left-0 p-6 w-full flex justify-between items-end">
               <div>
-                <span className="bg-surface-container/70 text-secondary-container font-label-sm text-xs px-2.5 py-1 rounded-full border border-secondary-container/30 backdrop-blur-sm mb-2 inline-block font-bold">
-                  CHEF'S SIGNATURE FEAST
+                <span className="bg-primary-container text-on-primary-container font-label-sm text-xs px-3 py-1 rounded-full border border-primary-container/30 backdrop-blur-sm mb-2 inline-block font-extrabold uppercase tracking-wide">
+                  🔥 CLIENT COMBO SPECIAL
                 </span>
-                <h3 className="font-headline-md text-xl md:text-2xl text-on-background font-bold">
-                  The Grand Feast Platter
+                <h3 className="font-headline-md text-xl md:text-2xl text-on-background font-extrabold">
+                  The Joint 4-in-1 Mega Combo
                 </h3>
-                <p className="font-body-md text-sm text-on-surface-variant mt-1">
-                  Curated mix of glazed chicken skewers, grilled sausages, and spicy yam.
+                <p className="font-body-md text-xs sm:text-sm text-on-surface-variant mt-1 max-w-md">
+                  Cow Meat + Smoked Sausage + Tender Chicken + Peppered Gizzard — all grilled over hot coals.
                 </p>
               </div>
-              <div className="bg-primary-container text-on-primary-container px-4 py-2 rounded-xl font-button-text font-bold text-base shadow-lg shrink-0">
-                GH₵120
+              <div className="bg-primary-container text-on-primary-container px-4 py-2.5 rounded-xl font-button-text font-extrabold text-lg shadow-xl shrink-0 fire-glow-sm">
+                GH₵ 50
               </div>
             </div>
           </div>
@@ -211,7 +211,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         <LocationMapCard
-          title="Khebab Haven • KNUST Grill Spot"
+          title="The Joint Khebab • KNUST Grill Spot"
           subtitle={settings.branchAddress}
           query="P3 Hostel, KNUST, Kumasi"
           mapsUrl={settings.googleMapsUrl || 'https://maps.app.goo.gl/uYhgve5txNbswnwCA'}
@@ -233,7 +233,7 @@ export const HomePage: React.FC = () => {
             </span>
             <div>
               <h4 className="font-headline-md text-sm font-bold text-on-surface flex items-center gap-1.5 justify-center md:justify-start">
-                <span>Khebab Haven • {settings.branchName}</span>
+                <span>The Joint Khebab • {settings.branchName}</span>
                 <span className="material-symbols-outlined text-xs text-primary">open_in_new</span>
               </h4>
               <p className="font-body-md text-xs text-on-surface-variant group-hover:text-primary transition-colors">
@@ -250,7 +250,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="max-w-7xl mx-auto mt-6 pt-4 border-t border-outline-variant/30 text-center font-label-sm text-[11px] text-on-surface-variant">
-          © {new Date().getFullYear()} Khebab Haven Ghana. All rights reserved. Built for PWA excellence.
+          © {new Date().getFullYear()} The Joint Khebab Ghana. All rights reserved. Built for PWA excellence.
         </div>
       </footer>
     </div>

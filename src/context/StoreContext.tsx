@@ -77,16 +77,16 @@ interface StoreContextType {
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'khebab_haven_products_v3',
-  CART: 'khebab_haven_cart_v3',
-  ORDERS: 'khebab_haven_orders_v3',
-  USER: 'khebab_haven_user_v3',
-  SETTINGS: 'khebab_haven_settings_v3',
+  PRODUCTS: 'the_joint_khebab_products_v4',
+  CART: 'the_joint_khebab_cart_v4',
+  ORDERS: 'the_joint_khebab_orders_v4',
+  USER: 'the_joint_khebab_user_v4',
+  SETTINGS: 'the_joint_khebab_settings_v4',
 };
 
 // Cross-tab broadcast channel
 const syncChannel = typeof window !== 'undefined' && 'BroadcastChannel' in window
-  ? new BroadcastChannel('khebab_haven_sync_channel')
+  ? new BroadcastChannel('the_joint_khebab_sync_channel')
   : null;
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

@@ -115,7 +115,7 @@ export const TrackOrderPage: React.FC = () => {
                 ? 'The chef has confirmed your order.'
                 : activeOrder.status === 'COMPLETED'
                 ? 'Order completed.'
-                : 'Order received at Khebab Haven.'}
+                : 'Order received at The Joint Khebab.'}
             </h2>
             <p className="font-body-md text-xs sm:text-sm text-on-surface-variant leading-relaxed">
               {statusDetails.description}
@@ -301,7 +301,7 @@ export const TrackOrderPage: React.FC = () => {
             </button>
 
             <div className="text-center pb-4 border-b border-outline-variant/40">
-              <h3 className="font-headline-md text-xl font-extrabold text-primary-container">Khebab Haven Ghana</h3>
+              <h3 className="font-headline-md text-xl font-extrabold text-primary-container">The Joint Khebab Ghana</h3>
               <p className="font-body-md text-xs text-on-surface-variant mt-1">Close to P3 Hostel, KNUST, Kumasi</p>
               <p className="font-label-sm text-xs font-bold text-on-surface mt-2">Receipt #{activeOrder.orderNumber}</p>
             </div>

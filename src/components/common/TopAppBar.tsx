@@ -56,15 +56,15 @@ export const TopAppBar: React.FC = () => {
         >
           <img
             src="/logo.png"
-            alt="Khebab Haven Logo"
+            alt="The Joint Khebab Logo"
             className="h-8 w-8 rounded-lg object-cover border border-outline-variant/50 hidden sm:block"
             onError={(e) => {
               // Fallback if logo not yet loaded
               (e.target as HTMLElement).style.display = 'none';
             }}
           />
-          <h1 className="font-display-lg-mobile text-[22px] md:font-display-lg md:text-[28px] text-primary-container font-extrabold tracking-tight leading-none">
-            Khebab Haven
+          <h1 className="font-display-lg-mobile text-[20px] sm:text-[22px] md:font-display-lg md:text-[28px] text-primary-container font-extrabold tracking-tight leading-none">
+            The Joint Khebab
           </h1>
         </div>
       </div>
