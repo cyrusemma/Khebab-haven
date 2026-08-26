@@ -15,6 +15,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     prepTimeMinutes: 15,
     availableSpiceLevels: ['mild', 'medium', 'hot'],
     availableExtras: [
+      { id: 'ext-cow-meat', name: 'Extra Cow Meat Piece', price: 5 },
       { id: 'ext-sausage', name: 'Extra Sausage Piece', price: 4 },
       { id: 'ext-gizzard', name: 'Extra Gizzard Piece', price: 3 },
       { id: 'ext-pepper', name: 'Extra Suya Pepper', price: 1 },
@@ -34,6 +35,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     prepTimeMinutes: 10,
     availableSpiceLevels: ['mild', 'medium', 'hot'],
     availableExtras: [
+      { id: 'ext-cow-meat', name: 'Extra Cow Meat Piece', price: 5 },
       { id: 'ext-sausage', name: 'Extra Sausage Piece', price: 4 },
       { id: 'ext-pepper', name: 'Extra Pepper Dip', price: 1 }
     ]
@@ -52,6 +54,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     prepTimeMinutes: 15,
     availableSpiceLevels: ['mild', 'medium', 'hot'],
     availableExtras: [
+      { id: 'ext-cow-meat', name: 'Extra Cow Meat Piece', price: 5 },
       { id: 'ext-yam', name: 'Side Fried Yam', price: 5 },
       { id: 'ext-pepper', name: 'Extra Hot Pepper', price: 1 }
     ]
