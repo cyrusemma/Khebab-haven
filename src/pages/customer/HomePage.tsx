@@ -213,7 +213,8 @@ export const HomePage: React.FC = () => {
         <LocationMapCard
           title="Khebab Haven • KNUST Grill Spot"
           subtitle={settings.branchAddress}
-          query={`${settings.branchAddress}`}
+          query="P3 Hostel, KNUST, Kumasi"
+          mapsUrl={settings.googleMapsUrl || 'https://maps.app.goo.gl/uYhgve5txNbswnwCA'}
         />
       </section>
 
@@ -221,7 +222,7 @@ export const HomePage: React.FC = () => {
       <footer className="bg-surface-container-low border-t border-outline-variant py-stack-lg px-container-margin-mb md:px-container-margin-dt mt-auto">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
           <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.branchAddress || 'P3 Hostel, KNUST, Kumasi')}`}
+            href={settings.googleMapsUrl || 'https://maps.app.goo.gl/uYhgve5txNbswnwCA'}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 group hover:opacity-90 transition-opacity cursor-pointer"

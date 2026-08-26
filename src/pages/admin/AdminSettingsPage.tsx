@@ -12,6 +12,7 @@ export const AdminSettingsPage: React.FC = () => {
   const [deliveryFee, setDeliveryFee] = useState(settings.deliveryFee);
   const [branchName, setBranchName] = useState(settings.branchName);
   const [branchAddress, setBranchAddress] = useState(settings.branchAddress);
+  const [googleMapsUrl, setGoogleMapsUrl] = useState(settings.googleMapsUrl || 'https://maps.app.goo.gl/uYhgve5txNbswnwCA');
   const [isSoundEnabled, setIsSoundEnabled] = useState(settings.isSoundEnabled);
 
   const handleSave = (e: React.FormEvent) => {
@@ -24,6 +25,7 @@ export const AdminSettingsPage: React.FC = () => {
       deliveryFee: Number(deliveryFee),
       branchName,
       branchAddress,
+      googleMapsUrl,
       isSoundEnabled
     });
   };
@@ -145,6 +147,19 @@ export const AdminSettingsPage: React.FC = () => {
               type="text"
               value={branchAddress}
               onChange={(e) => setBranchAddress(e.target.value)}
+              className="w-full bg-surface-container-low border border-outline-variant rounded-xl p-3 text-sm text-on-surface focus:border-primary-container focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-label-sm text-on-surface mb-1 font-semibold">
+              Google Maps Share Link
+            </label>
+            <input
+              type="url"
+              value={googleMapsUrl}
+              onChange={(e) => setGoogleMapsUrl(e.target.value)}
+              placeholder="https://maps.app.goo.gl/..."
               className="w-full bg-surface-container-low border border-outline-variant rounded-xl p-3 text-sm text-on-surface focus:border-primary-container focus:outline-none"
             />
           </div>

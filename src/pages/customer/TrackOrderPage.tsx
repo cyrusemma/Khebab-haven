@@ -126,10 +126,12 @@ export const TrackOrderPage: React.FC = () => {
         {/* Map / Route Illustration Card */}
         <div
           onClick={() => {
-            const mapQuery = activeOrder.orderType === 'delivery'
-              ? (activeOrder.customer.deliveryAddress || 'KNUST, Kumasi')
-              : 'P3 Hostel, KNUST, Kumasi';
-            window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`, '_blank', 'noopener,noreferrer');
+            if (activeOrder.orderType === 'pickup') {
+              window.open('https://maps.app.goo.gl/uYhgve5txNbswnwCA', '_blank', 'noopener,noreferrer');
+            } else {
+              const mapQuery = activeOrder.customer.deliveryAddress || 'P3 Hostel, KNUST, Kumasi';
+              window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`, '_blank', 'noopener,noreferrer');
+            }
           }}
           className="bg-surface-container rounded-2xl border border-surface-variant h-56 md:h-auto min-h-[220px] overflow-hidden relative shadow-lg flex flex-col justify-between p-4 cursor-pointer group hover:border-primary/50 transition-all"
         >

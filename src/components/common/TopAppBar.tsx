@@ -32,7 +32,7 @@ export const TopAppBar: React.FC = () => {
       {/* Left: Location indicator & Logo */}
       <div className="flex items-center gap-3">
         <a
-          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.branchAddress || 'P3 Hostel, KNUST, Kumasi')}`}
+          href={settings.googleMapsUrl || 'https://maps.app.goo.gl/uYhgve5txNbswnwCA'}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-1.5 cursor-pointer bg-surface-variant/70 hover:bg-surface-variant text-primary font-bold px-2.5 py-1 rounded-full border border-outline-variant/60 transition-all hover:border-primary/40 hover:scale-105"

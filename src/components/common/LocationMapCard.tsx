@@ -4,6 +4,7 @@ interface LocationMapCardProps {
   title?: string;
   subtitle?: string;
   query?: string;
+  mapsUrl?: string;
   compact?: boolean;
   showIframe?: boolean;
 }
@@ -12,15 +13,15 @@ export const LocationMapCard: React.FC<LocationMapCardProps> = ({
   title = 'Khebab Haven Location',
   subtitle = 'Close to P3 Hostel, KNUST, Kumasi',
   query = 'P3 Hostel, KNUST, Kumasi',
+  mapsUrl = 'https://maps.app.goo.gl/uYhgve5txNbswnwCA',
   compact = false,
   showIframe = true,
 }) => {
   const [copied, setCopied] = useState(false);
-  const [activeTab, setActiveTab] = useState<'map' | 'preview'>('map');
 
   const encodedQuery = encodeURIComponent(query);
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedQuery}`;
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedQuery}`;
+  const targetGoogleMapsUrl = mapsUrl || `https://maps.app.goo.gl/uYhgve5txNbswnwCA`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=P3+Hostel+KNUST+Kumasi`;
   const embedUrl = `https://maps.google.com/maps?q=${encodedQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
   const handleCopy = (e: React.MouseEvent) => {
@@ -31,7 +32,7 @@ export const LocationMapCard: React.FC<LocationMapCardProps> = ({
   };
 
   const handleOpenGoogleMaps = () => {
-    window.open(googleMapsUrl, '_blank', 'noopener,noreferrer');
+    window.open(targetGoogleMapsUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (

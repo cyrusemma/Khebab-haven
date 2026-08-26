@@ -97,6 +97,7 @@ export interface BusinessSettings {
   deliveryFee: number;
   branchName: string;
   branchAddress: string;
+  googleMapsUrl?: string;
   isSoundEnabled: boolean;
 }
 

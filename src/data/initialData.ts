@@ -167,6 +167,7 @@ export const INITIAL_BUSINESS_SETTINGS: BusinessSettings = {
   deliveryFee: 5,
   branchName: 'KNUST Campus',
   branchAddress: 'Close to P3 Hostel, KNUST, Kumasi',
+  googleMapsUrl: 'https://maps.app.goo.gl/uYhgve5txNbswnwCA',
   isSoundEnabled: true
 };
 

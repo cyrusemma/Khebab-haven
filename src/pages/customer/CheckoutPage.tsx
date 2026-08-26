@@ -179,7 +179,7 @@ export const CheckoutPage: React.FC = () => {
               <div className="p-3 rounded-lg bg-surface-container border border-outline-variant/30 text-xs text-on-surface-variant flex items-center justify-between">
                 <span>📍 <strong>Pickup Hub:</strong> {settings.branchAddress}</span>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.branchAddress || 'P3 Hostel, KNUST, Kumasi')}`}
+                  href={settings.googleMapsUrl || 'https://maps.app.goo.gl/uYhgve5txNbswnwCA'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:text-primary-container font-bold text-xs flex items-center gap-1 underline"
@@ -191,7 +191,8 @@ export const CheckoutPage: React.FC = () => {
               <LocationMapCard
                 title="KNUST Pickup Point"
                 subtitle={settings.branchAddress}
-                query={settings.branchAddress}
+                query="P3 Hostel, KNUST, Kumasi"
+                mapsUrl={settings.googleMapsUrl || 'https://maps.app.goo.gl/uYhgve5txNbswnwCA'}
                 compact={true}
               />
             </div>
