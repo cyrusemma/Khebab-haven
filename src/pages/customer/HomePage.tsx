@@ -108,7 +108,7 @@ export const HomePage: React.FC = () => {
               const combo = products.find((p) => p.id === 'prod-joint-mega-combo') || products.find((p) => p.category === 'combos') || products[0];
               setSelectedProductForModal(combo);
             }}
-            className="md:col-span-2 lg:col-span-2 relative rounded-2xl overflow-hidden border border-primary-container/40 group cursor-pointer h-72 md:h-80 shadow-2xl"
+            className="md:col-span-2 lg:col-span-2 relative rounded-2xl overflow-hidden border border-primary-container/40 group cursor-pointer h-72 md:h-80 shadow-2xl card-interactive"
           >
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
@@ -116,20 +116,23 @@ export const HomePage: React.FC = () => {
                 backgroundImage: `url('https://lh3.googleusercontent.com/aida-public/AB6AXuDYw_ptDuM0BGmmVamLPtuhLVMLu80ZIGyRi9_mHiIb7m-mo5HX1YUBir40u_HQvhI6BfW3J9qYLkRq9L38yMSTX06F6XFTdMqNfWRO0ANFW3BtcyDGsMZPJKy8UKNoRdINbFAhTMZjJo30kbs_UxOgi9SUXTiCysb9eP2J1ryjfGRF87X7vIwBAMkqwmvYbubUw6pFpb_ocodaCBi99njKwLWRHCN3mDpRFFfgPgc1aWRkKKxKVZn0')`
               }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
             <div className="absolute bottom-0 left-0 p-6 w-full flex justify-between items-end">
               <div>
-                <span className="bg-primary-container text-on-primary-container font-label-sm text-xs px-3 py-1 rounded-full border border-primary-container/30 backdrop-blur-sm mb-2 inline-block font-extrabold uppercase tracking-wide">
-                  🔥 CLIENT COMBO SPECIAL
+                <span className="bg-primary-container text-on-primary-container font-label-sm text-xs px-3.5 py-1.5 rounded-full border border-primary-container/40 backdrop-blur-md mb-2 inline-flex items-center gap-1.5 font-extrabold uppercase tracking-wide pulse-ember shadow-lg">
+                  <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    local_fire_department
+                  </span>
+                  <span>CLIENT COMBO SPECIAL • 4-IN-1</span>
                 </span>
-                <h3 className="font-headline-md text-xl md:text-2xl text-on-background font-extrabold">
+                <h3 className="font-headline-md text-xl md:text-2xl text-on-background font-extrabold group-hover:text-primary-container transition-colors">
                   The Joint 4-in-1 Mega Combo
                 </h3>
                 <p className="font-body-md text-xs sm:text-sm text-on-surface-variant mt-1 max-w-md">
                   Cow Meat + Smoked Sausage + Tender Chicken + Peppered Gizzard — all grilled over hot coals.
                 </p>
               </div>
-              <div className="bg-primary-container text-on-primary-container px-4 py-2.5 rounded-xl font-button-text font-extrabold text-lg shadow-xl shrink-0 fire-glow-sm">
+              <div className="bg-primary-container text-on-primary-container px-5 py-3 rounded-xl font-button-text font-extrabold text-lg shadow-xl shrink-0 fire-glow group-hover:scale-105 transition-transform">
                 GH₵ 50
               </div>
             </div>

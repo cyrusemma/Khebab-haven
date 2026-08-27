@@ -106,12 +106,96 @@
   z-index: 1;
 }
 
-/* Card Elevations */
+/* Card Elevations & Interactive Effects */
 .card-elevation {
   background-color: #121212;
   border: 1px solid #353534;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-elevation:hover {
   border-color: #ad897e;
+}
+
+/* Page Transition Animation */
+.page-enter-anim {
+  animation: pageEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.992);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Card Interactive Glow & Hover Dynamics */
+.card-interactive {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-interactive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  transition: left 0.75s ease-in-out;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.card-interactive:hover::before {
+  left: 140%;
+}
+
+.card-interactive:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(255, 87, 26, 0.6) !important;
+  box-shadow: 0 16px 36px -8px rgba(255, 87, 26, 0.28), 0 0 1px 1px rgba(255, 87, 26, 0.4);
+}
+
+/* Flame & Ember Pulsing */
+.pulse-ember {
+  animation: emberPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes emberPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 87, 26, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 87, 26, 0.7);
+  }
+}
+
+/* Subtle Floating Animation */
+.float-subtle {
+  animation: floatAnim 4s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }

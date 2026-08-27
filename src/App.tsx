@@ -104,8 +104,11 @@ const AppContent: React.FC = () => {
         {/* Desktop Admin Sidebar when in Seller Portal */}
         {currentRole === 'admin' && <AdminSidebar />}
 
-        {/* View Canvas */}
-        <main className="flex-1 w-full flex flex-col">
+        {/* View Canvas with smooth page switch animation */}
+        <main
+          key={`${currentRole}-${activeView}`}
+          className="flex-1 w-full flex flex-col page-enter-anim"
+        >
           {renderCurrentView()}
         </main>
       </div>
