@@ -1,8 +1,9 @@
 import React from 'react';
-import { ArrowLeft, Check, MapPin } from 'lucide-react';
+import { ArrowLeft, Check, MapPin, MessageCircle } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { Order, OrderStatus } from '../types';
 import { describeOptions, formatDateTime, formatPrice, formatTime, PAYMENT_LABELS, statusLabel } from '../utils/formatters';
+import { usesWhatsApp, whatsAppLink } from '../utils/whatsapp';
 import { Stick } from '../components/FoodArt';
 
 const STEPS: OrderStatus[] = ['PENDING', 'ACCEPTED', 'PREPARING', 'READY'];
@@ -15,6 +16,18 @@ const HEADLINES: Record<OrderStatus, (order: Order) => string> = {
   COMPLETED: () => 'Enjoy your food',
   CANCELLED: () => 'This order was cancelled'
 };
+
+/** The app can't see whether the message was sent, so it says what to do instead of claiming a status. */
+const SendOnWhatsApp: React.FC<{ order: Order }> = ({ order }) => (
+  <section className="rounded-3xl bg-kiosk-pale p-6">
+    <p className="max-w-md text-lg">
+      Your order only reaches the grill when you press send in WhatsApp. We’ll confirm it and keep you posted in that chat.
+    </p>
+    <a href={whatsAppLink(order)} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4">
+      <MessageCircle size={20} /> Open WhatsApp
+    </a>
+  </section>
+);
 
 /** The stick fills up with meat as the order moves along. */
 const Progress: React.FC<{ order: Order }> = ({ order }) => {
@@ -68,20 +81,22 @@ export const OrderPage: React.FC<{ id: string }> = ({ id }) => {
   }
 
   const isPickup = order.orderType === 'pickup';
+  const isRecent = Date.now() - Date.parse(order.createdAt) < 60 * 60 * 1000;
+  const whatsAppHeadline = isRecent ? 'Press send in WhatsApp' : 'Your order';
 
   return (
     <div className="page pb-16 pt-4">
       <a href="#/orders" className="-ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-full px-2 font-semibold hover:bg-onion-wash">
         <ArrowLeft size={20} /> Your orders
       </a>
-      <h1 className="mt-2 font-sign text-3xl leading-tight md:text-5xl">{HEADLINES[order.status](order)}</h1>
+      <h1 className="mt-2 font-sign text-3xl leading-tight md:text-5xl">{usesWhatsApp ? whatsAppHeadline : HEADLINES[order.status](order)}</h1>
       <p className="mt-2 text-onion-soft">
         Order {order.orderNumber}, {formatDateTime(order.createdAt)}
       </p>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
         <div className="flex flex-col gap-8">
-          {order.status !== 'CANCELLED' && <Progress order={order} />}
+          {usesWhatsApp ? isRecent && <SendOnWhatsApp order={order} /> : order.status !== 'CANCELLED' && <Progress order={order} />}
           <section>
             <h2 className="text-xl font-bold">{isPickup ? 'Collect from' : 'Delivering to'}</h2>
             <p className="mt-1">{isPickup ? settings.branchAddress : order.customer.deliveryAddress}</p>

@@ -4,6 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { OrderType, PaymentMethod } from '../types';
 import { describeOptions, formatClock, formatPrice } from '../utils/formatters';
 import { navigate } from '../utils/router';
+import { usesWhatsApp, whatsAppLink } from '../utils/whatsapp';
 import { Field } from '../components/Controls';
 
 /** Ghana numbers: 0551234567 or +233551234567, spaces allowed. */
@@ -72,6 +73,8 @@ export const CheckoutPage: React.FC = () => {
       orderType,
       payment
     );
+    // Opened straight from the tap, or browsers block it. The order page has the same link as a fallback.
+    if (usesWhatsApp) window.open(whatsAppLink(order), '_blank', 'noopener');
     navigate(`/orders/${order.id}`, { replace: true });
   };
 
@@ -89,7 +92,7 @@ export const CheckoutPage: React.FC = () => {
 
   const submitButton = (
     <button type="submit" form="checkout" disabled={!!blocker} className="btn-primary min-h-[56px] w-full text-lg">
-      Place order <span className="tabular-nums">{formatPrice(total)}</span>
+      {usesWhatsApp ? 'Order on WhatsApp' : 'Place order'} <span className="tabular-nums">{formatPrice(total)}</span>
     </button>
   );
   const blockerNote = blocker && (

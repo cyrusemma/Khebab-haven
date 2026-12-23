@@ -3,6 +3,7 @@ import { ReceiptText, ShoppingBag } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { isActive } from '../utils/formatters';
 import { Route } from '../utils/router';
+import { usesWhatsApp } from '../utils/whatsapp';
 
 export const Wordmark: React.FC = () => (
   <span className="flex items-center gap-2 whitespace-nowrap font-sign text-[17px] leading-none sm:text-xl">
@@ -18,7 +19,7 @@ export const Wordmark: React.FC = () => (
 
 export const Header: React.FC<{ route: Route }> = ({ route }) => {
   const { cartCount, setIsCartOpen, orders } = useStore();
-  const activeOrders = orders.filter((order) => isActive(order.status)).length;
+  const activeOrders = usesWhatsApp ? 0 : orders.filter((order) => isActive(order.status)).length;
   const onOrders = route.page === 'orders' || route.page === 'order';
 
   return (

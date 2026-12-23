@@ -2,6 +2,12 @@ import { BusinessSettings, Category, Product, ProductExtra, SpiceLevel, UserProf
 
 export const BRAND = 'The Joint Khebab';
 
+/**
+ * The stall's WhatsApp number, with 233 in place of the first 0 and no plus or spaces.
+ * While this is empty, orders stay on the customer's device and never reach the stall.
+ */
+export const WHATSAPP_NUMBER: string = '';
+
 export const CATEGORIES: { id: Category; label: string }[] = [
   { id: 'combos', label: 'Combos' },
   { id: 'beef', label: 'Beef' },
