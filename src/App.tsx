@@ -114,7 +114,7 @@ const AppContent: React.FC = () => {
       </div>
 
       {/* Mobile Bottom Navigation Bar */}
-      <BottomNavBar />
+      {activeView !== 'checkout' && <BottomNavBar />}
 
       {/* Cart Slide-out Drawer & Floating Cart Button */}
       <CartDrawer />

@@ -221,7 +221,6 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({ produc
                   return (
                     <label
                       key={extra.id}
-                      onClick={() => handleToggleExtra(extra)}
                       className={`flex items-center justify-between p-3.5 bg-surface-container-low border rounded-xl cursor-pointer transition-colors ${
                         isChecked
                           ? 'border-primary-container/80 bg-primary-container/10'
@@ -232,7 +231,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({ produc
                         <input
                           type="checkbox"
                           checked={isChecked}
-                          onChange={() => {}} // handled by parent label click
+                          onChange={() => handleToggleExtra(extra)}
                           className="h-4 w-4 rounded text-primary-container bg-surface-variant border-outline focus:ring-primary-container"
                         />
                         <span className="font-body-md text-sm text-on-surface font-medium">

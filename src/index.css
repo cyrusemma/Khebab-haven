@@ -119,8 +119,7 @@
 
 /* Page Transition Animation */
 .page-enter-anim {
-  animation: pageEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: transform, opacity, filter;
+  animation: pageEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes pageEnter {
