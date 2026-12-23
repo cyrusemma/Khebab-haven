@@ -55,7 +55,7 @@ export const TopAppBar: React.FC = () => {
           className="flex items-center gap-2 cursor-pointer ml-1"
         >
           <img
-            src="/logo.png"
+            src="/favicon.svg"
             alt="The Joint Khebab Logo"
             className="h-8 w-8 rounded-lg object-cover border border-outline-variant/50 hidden sm:block"
             onError={(e) => {

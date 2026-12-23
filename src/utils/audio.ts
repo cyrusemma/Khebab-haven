@@ -1,5 +1,5 @@
 /**
- * Web Audio API synthesizer for Kebab Haven
+ * Web Audio API synthesizer for The Joint Khebab
  * Creates rich, zero-external-dependency sound effects for grill sizzle, cart interactions, and order status updates.
  */
 

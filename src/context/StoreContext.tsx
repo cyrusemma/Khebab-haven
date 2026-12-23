@@ -347,7 +347,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const total = subtotal + deliveryFee;
 
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const orderNumber = `KH-${randomSuffix}`;
+    const orderNumber = `TJ-${randomSuffix}`;
 
     const newOrder: Order = {
       id: `ord-${Date.now()}`,
