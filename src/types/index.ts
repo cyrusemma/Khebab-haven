@@ -1,13 +1,8 @@
-export type OrderStatus =
-  | 'PENDING'
-  | 'ACCEPTED'
-  | 'PREPARING'
-  | 'ALMOST_READY'
-  | 'READY'
-  | 'COMPLETED'
-  | 'CANCELLED';
+export type OrderStatus = 'PENDING' | 'ACCEPTED' | 'PREPARING' | 'READY' | 'COMPLETED' | 'CANCELLED';
 
 export type SpiceLevel = 'mild' | 'medium' | 'hot';
+
+export type Category = 'beef' | 'chicken' | 'sausage' | 'gizzard' | 'combos' | 'sides' | 'drinks';
 
 export interface ProductExtra {
   id: string;
@@ -18,38 +13,37 @@ export interface ProductExtra {
 export interface Product {
   id: string;
   name: string;
-  category: 'chicken' | 'beef' | 'sausage' | 'gizzard' | 'mixed' | 'combos' | 'drinks' | 'sides';
+  category: Category;
   description: string;
   basePrice: number;
-  image: string;
-  imageAlt?: string;
+  /** Photo URL. Without one, the item is shown as a drawing. */
+  image?: string;
   isAvailable: boolean;
-  isPopular?: boolean;
-  isSpecial?: boolean;
-  prepTimeMinutes?: number;
+  /** Empty or missing means the item has no spice choice. */
   availableSpiceLevels?: SpiceLevel[];
   availableExtras?: ProductExtra[];
 }
 
 export interface CartItemOption {
-  spiceLevel: SpiceLevel;
+  spiceLevel?: SpiceLevel;
   selectedExtras: ProductExtra[];
   specialInstructions?: string;
 }
 
 export interface CartItem {
-  id: string; // unique item instance id in cart
+  id: string;
   productId: string;
   product: Product;
   quantity: number;
-  unitPrice: number; // base price + extras price
+  unitPrice: number;
   totalPrice: number;
   options: CartItemOption;
 }
 
 export type OrderType = 'delivery' | 'pickup';
 
-export type PaymentMethod = 'momo' | 'card' | 'cash';
+/** 'card' only appears on orders saved by earlier versions. */
+export type PaymentMethod = 'momo' | 'cash' | 'card';
 
 export interface OrderCustomerInfo {
   name: string;
@@ -60,7 +54,7 @@ export interface OrderCustomerInfo {
 
 export interface Order {
   id: string;
-  orderNumber: string; // e.g. KH-4829
+  orderNumber: string;
   items: CartItem[];
   subtotal: number;
   deliveryFee: number;
@@ -72,27 +66,20 @@ export interface Order {
   customer: OrderCustomerInfo;
   createdAt: string;
   updatedAt: string;
-  estimatedDeliveryMinutes?: number;
-  statusHistory: {
-    status: OrderStatus;
-    timestamp: string;
-    note?: string;
-  }[];
+  statusHistory: { status: OrderStatus; timestamp: string }[];
 }
 
 export interface UserProfile {
   name: string;
   phone: string;
-  email: string;
-  avatar: string;
-  rewardPoints: number;
-  branch: string;
+  address: string;
 }
 
 export interface BusinessSettings {
+  /** Staff switch. Customers can order when this is on and it is within opening hours. */
   isOpen: boolean;
-  openingTime: string; // e.g. "16:00"
-  closingTime: string; // e.g. "02:00"
+  openingTime: string; // "16:00"
+  closingTime: string; // "02:00", may be after midnight
   closureMessage: string;
   deliveryFee: number;
   branchName: string;
@@ -103,9 +90,6 @@ export interface BusinessSettings {
 
 export interface ToastNotification {
   id: string;
-  title: string;
   message: string;
-  type: 'info' | 'success' | 'warning' | 'error';
-  timestamp: string;
-  orderId?: string;
+  type: 'success' | 'warning';
 }

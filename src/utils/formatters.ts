@@ -1,111 +1,72 @@
-import { OrderStatus } from '../types';
+import { BusinessSettings, CartItem, OrderStatus, OrderType, PaymentMethod } from '../types';
 
+/** GH₵5, or GH₵5.50 when there are pesewas. */
 export function formatPrice(amount: number): string {
-  return `GH₵ ${amount.toFixed(2)}`;
+  return `GH₵${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
 }
 
-export function formatCompactPrice(amount: number): string {
-  return `GH₵${amount}`;
+export function formatDateTime(iso: string): string {
+  return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
 }
 
-export function formatTime(isoString: string): string {
-  try {
-    const date = new Date(isoString);
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  } catch {
-    return 'Just now';
-  }
+export function formatTime(iso: string): string {
+  return new Date(iso).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true });
 }
 
-export function formatDate(isoString: string): string {
-  try {
-    const date = new Date(isoString);
-    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  } catch {
-    return 'Recent';
-  }
+/** "16:00" becomes "4pm", "16:30" becomes "4:30pm". */
+export function formatClock(time: string): string {
+  const [hours, minutes] = time.split(':').map(Number);
+  const suffix = hours < 12 ? 'am' : 'pm';
+  return `${hours % 12 || 12}${minutes ? `:${String(minutes).padStart(2, '0')}` : ''}${suffix}`;
 }
 
-export function getStatusDetails(status: OrderStatus): {
-  label: string;
-  badgeBg: string;
-  badgeText: string;
-  badgeBorder: string;
-  icon: string;
-  description: string;
-} {
+function toMinutes(time: string): number {
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * 60 + minutes;
+}
+
+/** Ghana is on UTC all year, so opening hours are compared in UTC whatever the phone's time zone. */
+export function isWithinHours(settings: BusinessSettings, now: Date): boolean {
+  const open = toMinutes(settings.openingTime);
+  const close = toMinutes(settings.closingTime);
+  const current = now.getUTCHours() * 60 + now.getUTCMinutes();
+  if (open === close) return true;
+  return open < close ? current >= open && current < close : current >= open || current < close;
+}
+
+export const SPICE_LABELS = { mild: 'Mild', medium: 'Medium', hot: 'Hot' } as const;
+
+export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
+  momo: 'Mobile money',
+  cash: 'Cash',
+  card: 'Card'
+};
+
+export function describeOptions(item: CartItem): string {
+  const { spiceLevel, selectedExtras } = item.options;
+  const hasSpice = spiceLevel && item.product.availableSpiceLevels?.length;
+  return [hasSpice ? `${SPICE_LABELS[spiceLevel]} spice` : '', ...selectedExtras.map((extra) => extra.name.toLowerCase())]
+    .filter(Boolean)
+    .join(', ');
+}
+
+export function statusLabel(status: OrderStatus, type: OrderType): string {
   switch (status) {
     case 'PENDING':
-      return {
-        label: 'Order Received',
-        badgeBg: 'bg-error-container/20',
-        badgeText: 'text-error',
-        badgeBorder: 'border-error-container',
-        icon: 'hourglass_top',
-        description: 'Waiting for the chef to accept your order.'
-      };
+      return 'Waiting for the grill';
     case 'ACCEPTED':
-      return {
-        label: 'Order Accepted',
-        badgeBg: 'bg-secondary-container/20',
-        badgeText: 'text-secondary',
-        badgeBorder: 'border-secondary-container',
-        icon: 'check_circle',
-        description: 'The kitchen has confirmed your order.'
-      };
+      return 'Accepted';
     case 'PREPARING':
-      return {
-        label: 'Grilling / Preparing',
-        badgeBg: 'bg-primary-container/20',
-        badgeText: 'text-primary-container',
-        badgeBorder: 'border-primary-container/40',
-        icon: 'local_fire_department',
-        description: 'Your food is sizzling over the hot glowing charcoal grill.'
-      };
-    case 'ALMOST_READY':
-      return {
-        label: 'Almost Ready',
-        badgeBg: 'bg-secondary-container/20',
-        badgeText: 'text-secondary-container',
-        badgeBorder: 'border-secondary-container/50',
-        icon: 'soup_kitchen',
-        description: 'Finishing garnishes and packing with fresh pepper & onions.'
-      };
+      return 'On the grill';
     case 'READY':
-      return {
-        label: '🔥 Ready for Pickup / Delivery',
-        badgeBg: 'bg-primary-container',
-        badgeText: 'text-on-primary-container',
-        badgeBorder: 'border-primary-container',
-        icon: 'local_shipping',
-        description: 'Hot and ready! Pick up at the counter or rider is on the way.'
-      };
+      return type === 'pickup' ? 'Ready to collect' : 'On its way';
     case 'COMPLETED':
-      return {
-        label: 'Completed',
-        badgeBg: 'bg-tertiary-container/20',
-        badgeText: 'text-tertiary',
-        badgeBorder: 'border-tertiary-container/30',
-        icon: 'verified',
-        description: 'Delivered and enjoyed. Thank you for grilling with us!'
-      };
+      return type === 'pickup' ? 'Collected' : 'Delivered';
     case 'CANCELLED':
-      return {
-        label: 'Cancelled',
-        badgeBg: 'bg-error-container/10',
-        badgeText: 'text-error',
-        badgeBorder: 'border-error/20',
-        icon: 'cancel',
-        description: 'Order was cancelled.'
-      };
-    default:
-      return {
-        label: status,
-        badgeBg: 'bg-surface-variant',
-        badgeText: 'text-on-surface-variant',
-        badgeBorder: 'border-outline-variant',
-        icon: 'info',
-        description: ''
-      };
+      return 'Cancelled';
   }
+}
+
+export function isActive(status: OrderStatus): boolean {
+  return status !== 'COMPLETED' && status !== 'CANCELLED';
 }

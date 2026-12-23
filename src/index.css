@@ -3,198 +3,102 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-padding-top: 9rem;
+  }
+
   body {
-    background-color: #131313;
-    color: #e5e2e1;
-    font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    @apply bg-white font-sans text-base text-onion antialiased;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Sora', sans-serif;
-    letter-spacing: -0.02em;
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-onion;
+  }
+
+  dialog {
+    @apply m-0 max-h-none max-w-none bg-transparent p-0 text-onion;
+  }
+
+  dialog::backdrop {
+    background: rgb(59 13 42 / 0.6);
   }
 }
 
-/* Custom Scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-6xl px-4 md:px-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 font-bold transition-colors disabled:cursor-not-allowed disabled:bg-onion-line disabled:text-onion-soft;
+  }
+
+  .btn-primary {
+    @apply btn bg-pepper text-white hover:bg-pepper-dark;
+  }
+
+  .btn-secondary {
+    @apply btn bg-onion-wash text-onion hover:bg-onion-line;
+  }
+
+  .btn-small {
+    @apply min-h-[44px] px-4 text-sm;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-onion/10;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold;
+  }
+
+  .field {
+    @apply block min-h-[48px] w-full rounded-xl border border-onion-soft/50 bg-white px-4 py-3 text-base placeholder:text-onion-soft/80 focus:border-onion focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-onion aria-[invalid=true]:border-pepper;
+  }
+
+  .choice {
+    @apply flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border-2 border-onion-line px-4 py-3 transition-colors hover:border-onion-soft has-[:checked]:border-onion has-[:checked]:bg-kiosk-pale has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-onion;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #353534;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #5c4037;
-}
-
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.hide-scrollbar {
-  -ms-overflow-style: none;
+.no-scrollbar {
   scrollbar-width: none;
 }
-
-/* Custom Gradients & Animations */
-.fire-gradient {
-  background: linear-gradient(135deg, #ff571a 0%, #fe9400 100%);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.fire-glow {
-  box-shadow: 0 0 24px rgba(255, 87, 26, 0.35);
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] > .sheet-panel {
+    animation: sheet-in 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* A piece sliding down the stick, used when an extra is added. */
+  .piece-in {
+    animation: piece-in 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* The one page-load moment: the hero skewer slides onto the grill. */
+  .skewer-in {
+    animation: skewer-in 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
 
-.fire-glow-sm {
-  box-shadow: 0 0 12px rgba(255, 87, 26, 0.25);
-}
-
-.bottom-sheet-anim {
-  animation: slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes slideUp {
+@keyframes sheet-in {
   from {
-    transform: translateY(100%);
-    opacity: 0.6;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
+    transform: translate(var(--from-x, 0), var(--from-y, 32px));
+    opacity: 0.4;
   }
 }
-
-.drawer-anim {
-  animation: slideLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes slideLeft {
+@keyframes piece-in {
   from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-.timeline-line {
-  position: absolute;
-  left: 15px;
-  top: 24px;
-  bottom: 0;
-  width: 2px;
-  background-color: #5c4037;
-  z-index: 0;
-}
-
-.timeline-line-active {
-  position: absolute;
-  left: 15px;
-  top: 24px;
-  bottom: 40%;
-  width: 2px;
-  background-color: #ff571a;
-  z-index: 1;
-}
-
-/* Card Elevations & Interactive Effects */
-.card-elevation {
-  background-color: #121212;
-  border: 1px solid #353534;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.card-elevation:hover {
-  border-color: #ad897e;
-}
-
-/* Page Transition Animation */
-.page-enter-anim {
-  animation: pageEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes pageEnter {
-  0% {
+    transform: translateX(80px);
     opacity: 0;
-    transform: translateY(16px) scale(0.992);
-    filter: blur(5px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0px);
   }
 }
-
-/* Card Interactive Glow & Hover Dynamics */
-.card-interactive {
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  overflow: hidden;
-}
-
-.card-interactive::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    transparent 100%
-  );
-  transform: skewX(-25deg);
-  transition: left 0.75s ease-in-out;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.card-interactive:hover::before {
-  left: 140%;
-}
-
-.card-interactive:hover {
-  transform: translateY(-6px) scale(1.01);
-  border-color: rgba(255, 87, 26, 0.6) !important;
-  box-shadow: 0 16px 36px -8px rgba(255, 87, 26, 0.28), 0 0 1px 1px rgba(255, 87, 26, 0.4);
-}
-
-/* Flame & Ember Pulsing */
-.pulse-ember {
-  animation: emberPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes emberPulse {
-  0%, 100% {
-    box-shadow: 0 0 8px rgba(255, 87, 26, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(255, 87, 26, 0.7);
-  }
-}
-
-/* Subtle Floating Animation */
-.float-subtle {
-  animation: floatAnim 4s ease-in-out infinite;
-}
-
-@keyframes floatAnim {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
+@keyframes skewer-in {
+  from {
+    transform: translateX(45%);
   }
 }
