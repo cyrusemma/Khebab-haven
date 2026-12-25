@@ -36,8 +36,8 @@ export const StaffSales: React.FC = () => {
 
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Sales this shift</h1>
-      <p className="mt-1 text-onion-soft">Since {formatClock(settings.openingTime)}, from orders on this device.</p>
+      <h1 className="text-3xl font-bold">Sales this shift</h1>
+      <p className="mt-1 text-ink-soft">Since {formatClock(settings.openingTime)}, from orders on this device.</p>
 
       <dl className="mt-6 flex flex-wrap gap-x-12 gap-y-6">
         {[
@@ -46,27 +46,27 @@ export const StaffSales: React.FC = () => {
           ['Paid so far', formatPrice(paid)]
         ].map(([label, value]) => (
           <div key={label} className="flex flex-col-reverse">
-            <dt className="text-onion-soft">{label}</dt>
-            <dd className="text-4xl font-extrabold tabular-nums">{value}</dd>
+            <dt className="text-ink-soft">{label}</dt>
+            <dd className="text-4xl font-bold tabular-nums">{value}</dd>
           </div>
         ))}
       </dl>
 
       {shiftOrders.length === 0 ? (
-        <p className="mt-10 max-w-md rounded-2xl bg-onion-wash p-5">No orders yet this shift. Orders by hour and best sellers will show here once they come in.</p>
+        <p className="mt-10 max-w-md rounded-2xl bg-ink-wash p-5">No orders yet this shift. Orders by hour and best sellers will show here once they come in.</p>
       ) : (
         <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr] lg:gap-16">
           <section>
             <h2 className="text-xl font-bold">Orders by hour</h2>
-            <ol className="mt-4 flex h-52 items-end gap-1 border-b-2 border-onion sm:gap-2">
+            <ol className="mt-4 flex h-52 items-end gap-1 border-b-2 border-ink sm:gap-2">
               {hours.map(({ label, count }) => (
                 <li key={label} aria-label={`${label}: ${count} orders`} className="flex h-full flex-1 flex-col items-center justify-end">
                   {count > 0 && <span className="mb-1 text-sm font-bold tabular-nums">{count}</span>}
-                  <span className="w-full rounded-t-md bg-pepper" style={{ height: `${(count / busiest) * 85}%` }} />
+                  <span className="w-full rounded-t-md bg-ember" style={{ height: `${(count / busiest) * 85}%` }} />
                 </li>
               ))}
             </ol>
-            <div className="mt-2 flex gap-1 text-xs text-onion-soft sm:gap-2" aria-hidden="true">
+            <div className="mt-2 flex gap-1 text-xs text-ink-soft sm:gap-2" aria-hidden="true">
               {hours.map(({ label }) => (
                 <span key={label} className="flex-1 text-center">
                   {label}
@@ -76,7 +76,7 @@ export const StaffSales: React.FC = () => {
           </section>
           <section>
             <h2 className="text-xl font-bold">Best sellers</h2>
-            <ol className="mt-2 divide-y divide-onion-line">
+            <ol className="mt-2 divide-y divide-ink-line">
               {topItems.map(([name, count]) => (
                 <li key={name} className="flex justify-between gap-4 py-3">
                   {name} <span className="font-bold tabular-nums">{count}</span>

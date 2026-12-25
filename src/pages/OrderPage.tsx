@@ -4,7 +4,6 @@ import { useStore } from '../context/StoreContext';
 import { Order, OrderStatus } from '../types';
 import { describeOptions, formatDateTime, formatPrice, formatTime, PAYMENT_LABELS, statusLabel } from '../utils/formatters';
 import { usesWhatsApp, whatsAppLink } from '../utils/whatsapp';
-import { Stick } from '../components/FoodArt';
 
 const STEPS: OrderStatus[] = ['PENDING', 'ACCEPTED', 'PREPARING', 'READY'];
 
@@ -19,7 +18,7 @@ const HEADLINES: Record<OrderStatus, (order: Order) => string> = {
 
 /** The app can't see whether the message was sent, so it says what to do instead of claiming a status. */
 const SendOnWhatsApp: React.FC<{ order: Order }> = ({ order }) => (
-  <section className="rounded-3xl bg-kiosk-pale p-6">
+  <section className="rounded-3xl bg-ember-pale p-6">
     <p className="max-w-md text-lg">
       Your order only reaches the grill when you press send in WhatsApp. We’ll confirm it and keep you posted in that chat.
     </p>
@@ -29,17 +28,13 @@ const SendOnWhatsApp: React.FC<{ order: Order }> = ({ order }) => (
   </section>
 );
 
-/** The stick fills up with meat as the order moves along. */
 const Progress: React.FC<{ order: Order }> = ({ order }) => {
   const done = order.status === 'COMPLETED' ? STEPS.length : STEPS.indexOf(order.status) + 1;
   const timeOf = (status: OrderStatus) => order.statusHistory.find((entry) => entry.status === status)?.timestamp;
 
   return (
     <section aria-label="Order progress">
-      <div className="h-24 overflow-hidden rounded-3xl bg-kiosk-pale py-2 pl-10 md:h-32">
-        <Stick className="h-full" pieces={['chicken', 'chicken', 'chicken', 'chicken']} emptyFrom={done} animateFrom={done - 1} />
-      </div>
-      <ol className="mt-6 flex flex-col gap-4">
+      <ol className="flex flex-col gap-4">
         {STEPS.map((step, index) => {
           const reached = index < done;
           const time = timeOf(step);
@@ -47,15 +42,15 @@ const Progress: React.FC<{ order: Order }> = ({ order }) => {
             <li key={step} aria-current={index === done - 1 ? 'step' : undefined} className="flex items-center gap-3">
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
-                  reached ? 'bg-leaf text-white' : 'border-2 border-onion-line'
+                  reached ? 'bg-leaf text-white' : 'border-2 border-ink-line'
                 }`}
               >
                 {reached && <Check size={16} strokeWidth={3} aria-label="Done" />}
               </span>
-              <span className={`flex-1 ${index === done - 1 ? 'font-bold' : reached ? '' : 'text-onion-soft'}`}>
+              <span className={`flex-1 ${index === done - 1 ? 'font-bold' : reached ? '' : 'text-ink-soft'}`}>
                 {step === 'PENDING' ? 'Order placed' : statusLabel(step, order.orderType)}
               </span>
-              {time && <span className="text-sm tabular-nums text-onion-soft">{formatTime(time)}</span>}
+              {time && <span className="text-sm tabular-nums text-ink-soft">{formatTime(time)}</span>}
             </li>
           );
         })}
@@ -71,8 +66,8 @@ export const OrderPage: React.FC<{ id: string }> = ({ id }) => {
   if (!order) {
     return (
       <div className="page flex flex-col items-start gap-4 py-16">
-        <h1 className="text-3xl font-extrabold">We can’t find that order</h1>
-        <p className="text-onion-soft">Orders are saved on the phone or computer they were placed from.</p>
+        <h1 className="text-3xl font-bold">We can’t find that order</h1>
+        <p className="text-ink-soft">Orders are saved on the phone or computer they were placed from.</p>
         <a href="#/orders" className="btn-primary">
           See your orders
         </a>
@@ -86,11 +81,11 @@ export const OrderPage: React.FC<{ id: string }> = ({ id }) => {
 
   return (
     <div className="page pb-16 pt-4">
-      <a href="#/orders" className="-ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-full px-2 font-semibold hover:bg-onion-wash">
+      <a href="#/orders" className="-ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-full px-2 font-semibold hover:bg-ink-wash">
         <ArrowLeft size={20} /> Your orders
       </a>
-      <h1 className="mt-2 font-sign text-3xl leading-tight md:text-5xl">{usesWhatsApp ? whatsAppHeadline : HEADLINES[order.status](order)}</h1>
-      <p className="mt-2 text-onion-soft">
+      <h1 className="mt-2 text-3xl font-bold leading-tight md:text-4xl">{usesWhatsApp ? whatsAppHeadline : HEADLINES[order.status](order)}</h1>
+      <p className="mt-2 text-ink-soft">
         Order {order.orderNumber}, {formatDateTime(order.createdAt)}
       </p>
 
@@ -105,14 +100,14 @@ export const OrderPage: React.FC<{ id: string }> = ({ id }) => {
                 <MapPin size={18} /> Open in Google Maps
               </a>
             )}
-            <p className="mt-4 text-onion-soft">
+            <p className="mt-4 text-ink-soft">
               {order.customer.name}, {order.customer.phone}
             </p>
-            {order.customer.notes && <p className="text-onion-soft">Note: {order.customer.notes}</p>}
+            {order.customer.notes && <p className="text-ink-soft">Note: {order.customer.notes}</p>}
           </section>
         </div>
 
-        <section aria-labelledby="receipt-title" className="h-fit rounded-3xl bg-onion-wash p-6">
+        <section aria-labelledby="receipt-title" className="h-fit rounded-3xl bg-ink-wash p-6">
           <h2 id="receipt-title" className="text-xl font-bold">
             Receipt
           </h2>
@@ -123,21 +118,21 @@ export const OrderPage: React.FC<{ id: string }> = ({ id }) => {
                   <p className="font-semibold leading-snug">
                     {item.quantity} × {item.product.name}
                   </p>
-                  <p className="text-sm text-onion-soft">{describeOptions(item)}</p>
+                  <p className="text-sm text-ink-soft">{describeOptions(item)}</p>
                 </div>
                 <span className="tabular-nums">{formatPrice(item.totalPrice)}</span>
               </li>
             ))}
           </ul>
-          <dl className="mt-4 grid grid-cols-[1fr_auto] gap-y-1 border-t border-onion-line pt-4 tabular-nums">
+          <dl className="mt-4 grid grid-cols-[1fr_auto] gap-y-1 border-t border-ink-line pt-4 tabular-nums">
             <dt>Subtotal</dt>
             <dd className="text-right">{formatPrice(order.subtotal)}</dd>
             <dt>{isPickup ? 'Pickup' : 'Delivery'}</dt>
             <dd className="text-right">{order.deliveryFee ? formatPrice(order.deliveryFee) : 'Free'}</dd>
-            <dt className="mt-2 text-xl font-extrabold">Total</dt>
-            <dd className="mt-2 text-right text-xl font-extrabold">{formatPrice(order.total)}</dd>
+            <dt className="mt-2 text-xl font-bold">Total</dt>
+            <dd className="mt-2 text-right text-xl font-bold">{formatPrice(order.total)}</dd>
           </dl>
-          <p className="mt-3 text-sm text-onion-soft">
+          <p className="mt-3 text-sm text-ink-soft">
             {PAYMENT_LABELS[order.paymentMethod]}
             {order.paymentStatus === 'PAID' ? ', paid' : `, to pay when ${isPickup ? 'you collect' : 'it arrives'}`}
           </p>

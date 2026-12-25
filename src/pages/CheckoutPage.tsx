@@ -18,10 +18,10 @@ const Choice: React.FC<{ name: string; checked: boolean; onChange: () => void; t
   hint
 }) => (
   <label className="choice">
-    <input type="radio" name={name} checked={checked} onChange={onChange} className="h-5 w-5 shrink-0 accent-onion" />
+    <input type="radio" name={name} checked={checked} onChange={onChange} className="h-5 w-5 shrink-0 accent-ink" />
     <span>
       <span className="block font-semibold leading-snug">{title}</span>
-      <span className="block text-sm text-onion-soft">{hint}</span>
+      <span className="block text-sm text-ink-soft">{hint}</span>
     </span>
   </label>
 );
@@ -81,8 +81,8 @@ export const CheckoutPage: React.FC = () => {
   if (cart.length === 0) {
     return (
       <div className="page flex flex-col items-start gap-4 py-16">
-        <h1 className="text-3xl font-extrabold">Your cart is empty</h1>
-        <p className="text-onion-soft">Add something from the menu, then come back to check out.</p>
+        <h1 className="text-3xl font-bold">Your cart is empty</h1>
+        <p className="text-ink-soft">Add something from the menu, then come back to check out.</p>
         <a href="#/" className="btn-primary">
           See the menu
         </a>
@@ -96,17 +96,17 @@ export const CheckoutPage: React.FC = () => {
     </button>
   );
   const blockerNote = blocker && (
-    <p role="alert" className="rounded-xl bg-pepper-wash p-3 font-semibold text-pepper-dark">
+    <p role="alert" className="rounded-xl bg-alert-wash p-3 font-semibold text-alert">
       {blocker}
     </p>
   );
 
   return (
     <div className="page pb-44 pt-4 lg:pb-16">
-      <a href="#/" className="-ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-full px-2 font-semibold hover:bg-onion-wash">
+      <a href="#/" className="-ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-full px-2 font-semibold hover:bg-ink-wash">
         <ArrowLeft size={20} /> Back to menu
       </a>
-      <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">Checkout</h1>
+      <h1 className="mt-2 text-3xl font-bold md:text-4xl">Checkout</h1>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
         <form id="checkout" ref={formRef} onSubmit={submit} noValidate className="flex max-w-xl flex-col gap-10">
@@ -170,7 +170,7 @@ export const CheckoutPage: React.FC = () => {
 
           <fieldset>
             <legend className="mb-1 text-xl font-bold">How will you pay?</legend>
-            <p className="mb-3 text-onion-soft">You pay {handover}. Nothing is charged on this page.</p>
+            <p className="mb-3 text-ink-soft">You pay {handover}. Nothing is charged on this page.</p>
             <div className="grid gap-2 sm:grid-cols-2">
               <Choice name="payment" checked={payment === 'momo'} onChange={() => setPayment('momo')} title="Mobile money" hint="MTN, Telecel or AT" />
               <Choice name="payment" checked={payment === 'cash'} onChange={() => setPayment('cash')} title="Cash" hint="Bring change if you can" />
@@ -178,7 +178,7 @@ export const CheckoutPage: React.FC = () => {
           </fieldset>
         </form>
 
-        <section aria-labelledby="summary-title" className="h-fit rounded-3xl bg-onion-wash p-6 lg:sticky lg:top-24">
+        <section aria-labelledby="summary-title" className="h-fit rounded-3xl bg-ink-wash p-6 lg:sticky lg:top-24">
           <h2 id="summary-title" className="text-xl font-bold">
             Your order
           </h2>
@@ -189,19 +189,19 @@ export const CheckoutPage: React.FC = () => {
                   <p className="font-semibold leading-snug">
                     {item.quantity} × {item.product.name}
                   </p>
-                  <p className="text-sm text-onion-soft">{describeOptions(item)}</p>
+                  <p className="text-sm text-ink-soft">{describeOptions(item)}</p>
                 </div>
                 <span className="tabular-nums">{formatPrice(item.totalPrice)}</span>
               </li>
             ))}
           </ul>
-          <dl className="mt-4 grid grid-cols-[1fr_auto] gap-y-1 border-t border-onion-line pt-4 tabular-nums">
+          <dl className="mt-4 grid grid-cols-[1fr_auto] gap-y-1 border-t border-ink-line pt-4 tabular-nums">
             <dt>Subtotal</dt>
             <dd className="text-right">{formatPrice(cartSubtotal)}</dd>
             <dt>{isDelivery ? 'Delivery' : 'Pickup'}</dt>
             <dd className="text-right">{isDelivery && settings.deliveryFee ? formatPrice(settings.deliveryFee) : 'Free'}</dd>
-            <dt className="mt-2 text-xl font-extrabold">Total</dt>
-            <dd className="mt-2 text-right text-xl font-extrabold">{formatPrice(total)}</dd>
+            <dt className="mt-2 text-xl font-bold">Total</dt>
+            <dd className="mt-2 text-right text-xl font-bold">{formatPrice(total)}</dd>
           </dl>
           <div className="mt-6 hidden flex-col gap-3 lg:flex">
             {blockerNote}
@@ -210,7 +210,7 @@ export const CheckoutPage: React.FC = () => {
         </section>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 flex flex-col gap-3 border-t border-onion-line bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-20 flex flex-col gap-3 border-t border-ink-line bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
         {blockerNote}
         {submitButton}
       </div>

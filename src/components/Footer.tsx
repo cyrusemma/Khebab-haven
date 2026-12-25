@@ -7,17 +7,17 @@ import { BRAND } from '../data/initialData';
 export const Footer: React.FC = () => {
   const { settings } = useStore();
   return (
-    <footer className="mt-auto bg-onion pb-28 pt-12 text-white md:pb-12">
+    <footer className="mt-auto bg-ink pb-28 pt-12 text-white md:pb-12">
       <div className="page grid gap-8 md:grid-cols-[2fr_1fr_auto] md:items-start">
         <div>
-          <h2 className="font-sign text-xl">Find the grill</h2>
+          <h2 className="font-bold text-xl">Find the grill</h2>
           <p className="mt-2">{settings.branchAddress}</p>
           {settings.googleMapsUrl && (
             <a
               href={settings.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn mt-4 bg-kiosk text-onion hover:bg-white focus-visible:outline-white"
+              className="btn mt-4 bg-white text-ink hover:bg-ink-line focus-visible:outline-white"
             >
               <MapPin size={20} /> Open in Google Maps
             </a>

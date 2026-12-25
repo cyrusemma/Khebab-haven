@@ -1,6 +1,6 @@
 # The Joint Khebab: design notes
 
-The look comes from hand-painted Ghanaian kiosks: flat paint, fat lettering, no gradients or glows. The one showpiece is the khebab stick, drawn from the real ingredients. Keep everything around it plain.
+The food photos do the selling. They are dark and full of fire, so everything around them stays white, quiet and easy to read.
 
 ## Name
 
@@ -10,22 +10,18 @@ Always **The Joint Khebab**. "The Joint" is fine where space is tight, such as u
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `kiosk` | `#FFC629` | Header and hero. `kiosk-pale` sits behind food and marks a selected option |
-| `onion` | `#3B0D2A` | All text, dark panels, staff header. `onion-soft` is for secondary text |
-| `pepper` | `#C4231C` | The main action on a screen, and errors |
+| `ink` | `#1E1A17` | Text, footer, staff header. `ink-soft` is for secondary text, `ink-wash` for quiet panels |
+| `ember` | `#C8400A` | The logo, the main action on a screen and selected options. The only accent |
 | `leaf` | `#1D6B37` | Open, done, in stock |
+| `alert` | `#B3202A` | Errors, closed, sold out |
 
 ## Type
 
-- `font-sign` (Bowlby One): the wordmark, the hero and order status headlines. Nothing else.
-- Hanken Grotesk: everything else, including prices, because Bowlby One has no ₵.
-- Sentence case. No all-caps labels.
+Hanken Grotesk everywhere, semibold or bold for headings, never heavier. Sentence case. The font ships with the app, so it works offline.
 
-Both fonts ship with the app, so it works offline.
+## Food photos (`src/assets/food`)
 
-## Food drawings (`src/components/FoodArt.tsx`)
-
-A stick is a list of pieces, such as `['beef', 'onion', 'pepper']`. Extras add a piece, and spice adds pepper specks. To use a real photo, set `image` on the product and it replaces the drawing.
+Real photos only, no drawings. Import the file in `src/data/initialData.ts` and set it as the product's `image`. Use WebP, about 1000px wide (1400px for the hero and the featured combo), with no text in the picture. An item without a photo is listed without one; never borrow another dish's photo.
 
 ## Logo
 

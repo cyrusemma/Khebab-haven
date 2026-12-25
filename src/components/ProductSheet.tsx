@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Product, ProductExtra, SpiceLevel } from '../types';
 import { useStore } from '../context/StoreContext';
 import { formatPrice, SPICE_LABELS } from '../utils/formatters';
-import { FoodArt } from './FoodArt';
 import { Field, Quantity } from './Controls';
 import { Sheet } from './Sheet';
 
@@ -43,10 +42,8 @@ const Options: React.FC<{ product: Product; onClose: () => void }> = ({ product,
         )
       }
     >
-      <div className="-mx-5 h-32 overflow-hidden bg-kiosk-pale md:h-36 [@media(min-height:640px)]:sticky [@media(min-height:640px)]:top-0 [@media(min-height:640px)]:z-10">
-        <FoodArt product={product} extras={extras} spice={spice} />
-      </div>
-      <p className="mt-4 text-onion-soft">{product.description}</p>
+      {product.image && <img src={product.image} alt="" className="h-48 w-full rounded-2xl object-cover md:h-56" />}
+      <p className="mt-4 text-ink-soft">{product.description}</p>
 
       {spiceLevels.length > 0 && (
         <fieldset className="mt-6">
@@ -70,7 +67,7 @@ const Options: React.FC<{ product: Product; onClose: () => void }> = ({ product,
               <label key={extra.id} className="choice">
                 <input
                   type="checkbox"
-                  className="h-5 w-5 shrink-0 accent-onion"
+                  className="h-5 w-5 shrink-0 accent-ink"
                   checked={extras.some((e) => e.id === extra.id)}
                   onChange={() => toggleExtra(extra)}
                 />

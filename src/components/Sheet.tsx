@@ -47,14 +47,14 @@ export const Sheet: React.FC<SheetProps> = ({ open, onClose, title, placement = 
     >
       <div className={`sheet-panel flex flex-col overflow-hidden bg-white ${PANEL[placement]}`}>
         <header className="flex items-center justify-between gap-4 py-3 pl-5 pr-3">
-          <h2 className="text-xl font-extrabold leading-tight">{title}</h2>
+          <h2 className="text-xl font-bold leading-tight">{title}</h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
             <X size={22} />
           </button>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6">{children}</div>
         {footer && (
-          <footer className="border-t border-onion-line px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">{footer}</footer>
+          <footer className="border-t border-ink-line px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">{footer}</footer>
         )}
       </div>
     </dialog>

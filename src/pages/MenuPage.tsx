@@ -2,11 +2,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { MENU_SECTIONS } from '../data/initialData';
 import { formatClock, formatPrice } from '../utils/formatters';
-import { Stick } from '../components/FoodArt';
 import { InstallBanner } from '../components/InstallBanner';
 import { MenuItem } from '../components/MenuItem';
+import heroPhoto from '../assets/food/hero.webp';
 
 const FEATURED_ID = 'prod-joint-mega-combo';
+
+const scrollToSection = (id: string) => {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById(id)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+};
 
 const Hero: React.FC = () => {
   const { settings, isOpenNow } = useStore();
@@ -18,24 +23,22 @@ const Hero: React.FC = () => {
     : settings.closureMessage;
 
   return (
-    <section className="overflow-x-clip bg-[linear-gradient(theme(colors.kiosk.DEFAULT)_calc(100%-3rem),white_0)] md:bg-[linear-gradient(theme(colors.kiosk.DEFAULT)_calc(100%-4.5rem),white_0)]">
-      <div className="page pt-8 md:pt-14">
-        <h1 className="max-w-[13ch] font-sign text-[clamp(2.25rem,10.5vw,5.25rem)] leading-[1.02] [text-wrap:balance]">
+    <section className="md:grid md:min-h-[34rem] md:grid-cols-2">
+      <img src={heroPhoto} alt="" fetchPriority="high" className="h-60 w-full object-cover object-[45%_60%] sm:h-80 md:order-last md:h-full" />
+      <div className="px-4 pt-6 md:flex md:flex-col md:items-start md:justify-center md:py-12 md:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] md:pr-12">
+        <h1 className="max-w-[14ch] text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.035em] [text-wrap:balance]">
           Khebabs off the charcoal till {closing}
         </h1>
-        <p className="mt-4 max-w-md text-lg leading-snug md:mt-6 md:text-xl">
+        <p className="mt-3 max-w-md text-lg leading-snug text-ink-soft md:mt-5">
           Pick your meat, your pepper and your extras. Collect near P3 Hostel or get it brought to your room.
         </p>
-        <p className="mt-4 flex items-center gap-2.5 font-bold md:mt-6">
-          <span className={`h-3 w-3 shrink-0 rounded-full ${isOpenNow ? 'bg-leaf' : 'bg-pepper'}`} aria-hidden="true" />
+        <p className="mt-4 flex items-center gap-2.5 font-semibold md:mt-6">
+          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${isOpenNow ? 'bg-leaf' : 'bg-alert'}`} aria-hidden="true" />
           {status}
         </p>
-        <div className="skewer-in mt-6 h-24 md:mt-8 md:h-36">
-          <Stick
-            className="h-full"
-            pieces={['beef', 'onion', 'chicken', 'pepper', 'sausage', 'onion', 'gizzard', 'gizzard', 'pepper', 'beef', 'onion', 'chicken']}
-          />
-        </div>
+        <button type="button" onClick={() => scrollToSection(MENU_SECTIONS[0].id)} className="btn-primary mt-8 hidden md:inline-flex">
+          See the menu
+        </button>
       </div>
     </section>
   );
@@ -64,21 +67,16 @@ const SectionNav: React.FC<{ sections: typeof MENU_SECTIONS }> = ({ sections }) 
     if (list && button) list.scrollTo({ left: button.offsetLeft - list.clientWidth / 2 + button.clientWidth / 2 });
   }, [current]);
 
-  const goTo = (id: string) => {
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById(id)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
-  };
-
   return (
-    <nav aria-label="Menu sections" className="sticky top-16 z-20 mt-6 border-b border-onion-line bg-white">
+    <nav aria-label="Menu sections" className="sticky top-16 z-20 mt-4 border-b md:mt-0 border-ink-line bg-white">
       <div ref={listRef} className="page no-scrollbar relative flex gap-1 overflow-x-auto py-2">
         {sections.map(({ id, label }) => (
           <button
             key={id}
             type="button"
-            onClick={() => goTo(id)}
+            onClick={() => scrollToSection(id)}
             aria-current={current === id ? 'true' : undefined}
-            className="min-h-[44px] shrink-0 rounded-full px-4 font-semibold text-onion-soft hover:bg-onion-wash aria-[current]:bg-onion aria-[current]:text-white"
+            className="min-h-[44px] shrink-0 rounded-full px-4 font-semibold text-ink-soft hover:bg-ink-wash aria-[current]:bg-ink aria-[current]:text-white"
           >
             {label}
           </button>
@@ -102,15 +100,15 @@ export const MenuPage: React.FC = () => {
       <div className="page flex flex-col gap-12 py-8 md:gap-16 md:py-10">
         {sections.map(({ id, label, categories }) => (
           <section key={id} id={id} aria-labelledby={`${id}-title`}>
-            <h2 id={`${id}-title`} className="mb-5 text-2xl font-extrabold md:text-3xl">
+            <h2 id={`${id}-title`} className="mb-5 text-2xl font-bold md:text-3xl">
               {label}
             </h2>
-            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className={`grid gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-y-10 ${id === 'sides' ? '' : 'lg:grid-cols-3'}`}>
               {products
                 .filter((p) => categories.includes(p.category))
                 .sort((a, b) => Number(b.id === FEATURED_ID) - Number(a.id === FEATURED_ID))
                 .map((product) => (
-                  <MenuItem key={product.id} product={product} featured={product.id === FEATURED_ID} />
+                  <MenuItem key={product.id} product={product} layout={id === 'sides' ? 'row' : product.id === FEATURED_ID ? 'featured' : 'card'} />
                 ))}
             </ul>
           </section>

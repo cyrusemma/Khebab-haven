@@ -1,3 +1,13 @@
+import fourInOne from '../assets/food/four-in-one.webp';
+import mixedPlatter from '../assets/food/mixed-platter.webp';
+import megaMixed from '../assets/food/mega-mixed.webp';
+import cowMeat from '../assets/food/cow-meat.webp';
+import beefSuya from '../assets/food/beef-suya.webp';
+import chickenKhebab from '../assets/food/chicken-khebab.webp';
+import guineaFowl from '../assets/food/guinea-fowl.webp';
+import beefSausage from '../assets/food/beef-sausage.webp';
+import pepperedGizzard from '../assets/food/peppered-gizzard.webp';
+import yamChips from '../assets/food/yam-chips.webp';
 import { BusinessSettings, Category, Product, ProductExtra, SpiceLevel, UserProfile } from '../types';
 
 export const BRAND = 'The Joint Khebab';
@@ -49,6 +59,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'The Joint 4-in-1',
     category: 'combos',
     description: 'One stick each of cow meat, beef sausage, chicken and peppered gizzard.',
+    image: fourInOne,
     basePrice: 50,
     isAvailable: true,
     availableSpiceLevels: ALL_SPICE_LEVELS,
@@ -59,6 +70,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Mixed platter',
     category: 'combos',
     description: 'Chicken, beef sausage and peppered gizzard khebabs with fried yam and shito.',
+    image: mixedPlatter,
     basePrice: 35,
     isAvailable: true,
     availableSpiceLevels: ALL_SPICE_LEVELS,
@@ -69,6 +81,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Mega mixed khebab',
     category: 'combos',
     description: 'Big chunks of chicken, beef and sausage with bell peppers, all on one stick.',
+    image: megaMixed,
     basePrice: 20,
     isAvailable: true,
     availableSpiceLevels: ALL_SPICE_LEVELS,
@@ -79,6 +92,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Cow meat khebab',
     category: 'beef',
     description: 'Tender local cow meat in suya spice, grilled slowly over charcoal.',
+    image: cowMeat,
     basePrice: 10,
     isAvailable: true,
     availableSpiceLevels: ALL_SPICE_LEVELS,
@@ -89,6 +103,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Beef suya',
     category: 'beef',
     description: 'Thin slices of steak coated in dry yaji spice and seared fast.',
+    image: beefSuya,
     basePrice: 10,
     isAvailable: true,
     availableSpiceLevels: ALL_SPICE_LEVELS,
@@ -99,6 +114,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Chicken khebab',
     category: 'chicken',
     description: 'Chicken breast marinated in a spicy peanut blend.',
+    image: chickenKhebab,
     basePrice: 5,
     isAvailable: true,
     availableSpiceLevels: ALL_SPICE_LEVELS,
@@ -109,6 +125,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Guinea fowl khebab',
     category: 'chicken',
     description: 'Local guinea fowl brushed with a sticky tamarind and ginger glaze.',
+    image: guineaFowl,
     basePrice: 15,
     isAvailable: true,
     availableSpiceLevels: ALL_SPICE_LEVELS,
@@ -119,6 +136,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Beef sausage khebab',
     category: 'sausage',
     description: 'Smoky beef sausage, scored, grilled and dusted with dry rub.',
+    image: beefSausage,
     basePrice: 10,
     isAvailable: true,
     availableSpiceLevels: ALL_SPICE_LEVELS,
@@ -129,6 +147,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Peppered gizzard khebab',
     category: 'gizzard',
     description: 'Chewy chicken gizzard in a coarse hot pepper rub.',
+    image: pepperedGizzard,
     basePrice: 5,
     isAvailable: true,
     availableSpiceLevels: ALL_SPICE_LEVELS,
@@ -139,6 +158,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Yam chips',
     category: 'sides',
     description: 'Thick-cut yam, fried twice until crisp, with shito.',
+    image: yamChips,
     basePrice: 5,
     isAvailable: true
   },

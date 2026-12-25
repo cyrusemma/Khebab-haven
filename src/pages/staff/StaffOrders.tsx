@@ -24,29 +24,29 @@ const OrderCard: React.FC<{ order: Order }> = ({ order }) => {
   const TypeIcon = order.orderType === 'delivery' ? Bike : Store;
 
   return (
-    <li className="rounded-2xl border border-onion-line bg-white p-5">
+    <li className="rounded-2xl border border-ink-line bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h3 className="text-lg font-extrabold">{order.orderNumber}</h3>
-          <p className="text-sm text-onion-soft">
+          <h3 className="text-lg font-bold">{order.orderNumber}</h3>
+          <p className="text-sm text-ink-soft">
             {formatTime(order.createdAt)}, {statusLabel(order.status, order.orderType).toLowerCase()}
           </p>
         </div>
         <div className="text-right">
-          <p className="text-lg font-extrabold tabular-nums">{formatPrice(order.total)}</p>
-          <p className="text-sm text-onion-soft">{PAYMENT_LABELS[order.paymentMethod]}</p>
+          <p className="text-lg font-bold tabular-nums">{formatPrice(order.total)}</p>
+          <p className="text-sm text-ink-soft">{PAYMENT_LABELS[order.paymentMethod]}</p>
         </div>
       </div>
 
-      <ul className="mt-4 flex flex-col gap-2 border-y border-onion-line py-4">
+      <ul className="mt-4 flex flex-col gap-2 border-y border-ink-line py-4">
         {order.items.map((item) => (
           <li key={item.id}>
             <p className="font-bold">
               {item.quantity} × {item.product.name}
             </p>
-            <p className="text-sm text-onion-soft">{describeOptions(item)}</p>
+            <p className="text-sm text-ink-soft">{describeOptions(item)}</p>
             {item.options.specialInstructions && (
-              <p className="mt-1 rounded-lg bg-kiosk-pale px-2 py-1 text-sm font-semibold">{item.options.specialInstructions}</p>
+              <p className="mt-1 rounded-lg bg-ember-pale px-2 py-1 text-sm font-semibold">{item.options.specialInstructions}</p>
             )}
           </li>
         ))}
@@ -64,7 +64,7 @@ const OrderCard: React.FC<{ order: Order }> = ({ order }) => {
             <MapPin size={16} className="mt-0.5 shrink-0" /> {order.customer.deliveryAddress}
           </p>
         )}
-        {order.customer.notes && <p className="rounded-lg bg-kiosk-pale px-2 py-1 font-semibold">{order.customer.notes}</p>}
+        {order.customer.notes && <p className="rounded-lg bg-ember-pale px-2 py-1 font-semibold">{order.customer.notes}</p>}
       </div>
 
       {confirming ? (
@@ -103,15 +103,15 @@ export const StaffOrders: React.FC = () => {
 
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Orders</h1>
+      <h1 className="text-3xl font-bold">Orders</h1>
       <div className="mt-6 grid gap-8 lg:grid-cols-3 lg:gap-6">
         {COLUMNS.map(({ title, empty, statuses }) => {
           // Oldest first, so whoever has waited longest is at the top.
           const list = orders.filter((order) => statuses.includes(order.status)).reverse();
           return (
-            <section key={title} className="lg:rounded-3xl lg:bg-onion-wash lg:p-4">
+            <section key={title} className="lg:rounded-3xl lg:bg-ink-wash lg:p-4">
               <h2 className="mb-3 text-xl font-bold">
-                {title} <span className="font-semibold text-onion-soft">{list.length}</span>
+                {title} <span className="font-semibold text-ink-soft">{list.length}</span>
               </h2>
               {list.length ? (
                 <ul className="flex flex-col gap-3">
@@ -120,7 +120,7 @@ export const StaffOrders: React.FC = () => {
                   ))}
                 </ul>
               ) : (
-                <p className="text-onion-soft">{empty}</p>
+                <p className="text-ink-soft">{empty}</p>
               )}
             </section>
           );
@@ -130,13 +130,13 @@ export const StaffOrders: React.FC = () => {
       {past.length > 0 && (
         <details className="mt-10">
           <summary className="min-h-[44px] cursor-pointer py-2 text-xl font-bold">Past orders ({past.length})</summary>
-          <ul className="divide-y divide-onion-line">
+          <ul className="divide-y divide-ink-line">
             {past.map((order) => (
               <li key={order.id} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3">
                 <span className="font-semibold">
                   {order.orderNumber}, {order.customer.name}
                 </span>
-                <span className="text-onion-soft">
+                <span className="text-ink-soft">
                   {statusLabel(order.status, order.orderType)}, {formatDateTime(order.createdAt)}, {formatPrice(order.total)}
                 </span>
               </li>

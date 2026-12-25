@@ -5,7 +5,7 @@ import { ALL_SPICE_LEVELS, CATEGORIES, DEFAULT_EXTRAS } from '../../data/initial
 import { Category, Product } from '../../types';
 import { formatPrice } from '../../utils/formatters';
 import { Field, Switch } from '../../components/Controls';
-import { FoodArt } from '../../components/FoodArt';
+import { Photo } from '../../components/Photo';
 import { Sheet } from '../../components/Sheet';
 
 const PriceForm: React.FC<{ product: Product; onDone: () => void }> = ({ product, onDone }) => {
@@ -88,7 +88,7 @@ export const StaffMenu: React.FC = () => {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-extrabold">Menu</h1>
+        <h1 className="text-3xl font-bold">Menu</h1>
         <button type="button" className="btn-primary" onClick={() => setIsAdding(true)}>
           <Plus size={20} /> Add item
         </button>
@@ -103,19 +103,17 @@ export const StaffMenu: React.FC = () => {
               <h2 className="text-xl font-bold">{label}</h2>
               <ul className="mt-2 grid gap-x-12 lg:grid-cols-2">
                 {items.map((product) => (
-                  <li key={product.id} className="flex items-center gap-4 border-b border-onion-line py-3">
-                    <div className="hidden h-14 w-20 shrink-0 overflow-hidden rounded-xl bg-kiosk-pale sm:block">
-                      <FoodArt product={product} />
-                    </div>
+                  <li key={product.id} className="flex items-center gap-4 border-b border-ink-line py-3">
+                    <Photo product={product} className="h-14 w-14 shrink-0 rounded-lg sm:w-20" />
                     <div className="min-w-0 flex-1">
                       <h3 className="font-bold leading-snug">{product.name}</h3>
                       <button
                         type="button"
                         onClick={() => setEditing(product)}
                         aria-label={`Change price of ${product.name}, now ${formatPrice(product.basePrice)}`}
-                        className="-ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-full px-2 tabular-nums hover:bg-onion-wash"
+                        className="-ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-full px-2 tabular-nums hover:bg-ink-wash"
                       >
-                        {formatPrice(product.basePrice)} <Pencil size={15} className="text-onion-soft" />
+                        {formatPrice(product.basePrice)} <Pencil size={15} className="text-ink-soft" />
                       </button>
                     </div>
                     <div className="w-36 shrink-0">

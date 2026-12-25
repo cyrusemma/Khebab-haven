@@ -8,19 +8,24 @@
   }
 
   body {
-    @apply bg-white font-sans text-base text-onion antialiased;
+    @apply bg-white font-sans text-base text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
-    @apply outline outline-[3px] outline-offset-2 outline-onion;
+    @apply outline outline-[3px] outline-offset-2 outline-ink;
   }
 
   dialog {
-    @apply m-0 max-h-none max-w-none bg-transparent p-0 text-onion;
+    @apply m-0 max-h-none max-w-none bg-transparent p-0 text-ink;
   }
 
   dialog::backdrop {
-    background: rgb(59 13 42 / 0.6);
+    background: rgb(30 26 23 / 0.55);
   }
 }
 
@@ -30,15 +35,15 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 font-bold transition-colors disabled:cursor-not-allowed disabled:bg-onion-line disabled:text-onion-soft;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 font-bold transition-colors disabled:cursor-not-allowed disabled:bg-ink-line disabled:text-ink-soft;
   }
 
   .btn-primary {
-    @apply btn bg-pepper text-white hover:bg-pepper-dark;
+    @apply btn bg-ember text-white hover:bg-ember-dark;
   }
 
   .btn-secondary {
-    @apply btn bg-onion-wash text-onion hover:bg-onion-line;
+    @apply btn bg-ink-wash text-ink hover:bg-ink-line;
   }
 
   .btn-small {
@@ -46,7 +51,7 @@
   }
 
   .icon-btn {
-    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-onion/10;
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-ink/10;
   }
 
   .field-label {
@@ -54,11 +59,11 @@
   }
 
   .field {
-    @apply block min-h-[48px] w-full rounded-xl border border-onion-soft/50 bg-white px-4 py-3 text-base placeholder:text-onion-soft/80 focus:border-onion focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-onion aria-[invalid=true]:border-pepper;
+    @apply block min-h-[48px] w-full rounded-xl border border-ink-soft/50 bg-white px-4 py-3 text-base placeholder:text-ink-soft/80 focus:border-ink focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-ink aria-[invalid=true]:border-alert;
   }
 
   .choice {
-    @apply flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border-2 border-onion-line px-4 py-3 transition-colors hover:border-onion-soft has-[:checked]:border-onion has-[:checked]:bg-kiosk-pale has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-onion;
+    @apply flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border-2 border-ink-line px-4 py-3 transition-colors hover:border-ink-soft has-[:checked]:border-ember has-[:checked]:bg-ember-pale has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink;
   }
 }
 
@@ -73,32 +78,11 @@
   dialog[open] > .sheet-panel {
     animation: sheet-in 0.26s cubic-bezier(0.16, 1, 0.3, 1);
   }
-
-  /* A piece sliding down the stick, used when an extra is added. */
-  .piece-in {
-    animation: piece-in 0.34s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* The one page-load moment: the hero skewer slides onto the grill. */
-  .skewer-in {
-    animation: skewer-in 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
 }
 
 @keyframes sheet-in {
   from {
     transform: translate(var(--from-x, 0), var(--from-y, 32px));
     opacity: 0.4;
-  }
-}
-@keyframes piece-in {
-  from {
-    transform: translateX(80px);
-    opacity: 0;
-  }
-}
-@keyframes skewer-in {
-  from {
-    transform: translateX(45%);
   }
 }

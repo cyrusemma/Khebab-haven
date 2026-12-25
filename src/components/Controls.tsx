@@ -12,7 +12,7 @@ interface QuantityProps {
 export const Quantity: React.FC<QuantityProps> = ({ value, label, onChange, removable }) => {
   const isLast = value === 1;
   return (
-    <div className="inline-flex items-center rounded-full bg-onion-wash" role="group" aria-label={`Quantity of ${label}`}>
+    <div className="inline-flex items-center rounded-full bg-ink-wash" role="group" aria-label={`Quantity of ${label}`}>
       <button
         type="button"
         className="icon-btn disabled:opacity-40"
@@ -48,7 +48,7 @@ export const Field: React.FC<FieldProps> = ({ label, hint, error, className, ...
       </label>
       <input id={id} className="field" aria-invalid={!!error} aria-describedby={error || hint ? noteId : undefined} {...input} />
       {(error || hint) && (
-        <p id={noteId} className={`mt-1.5 text-sm ${error ? 'font-semibold text-pepper' : 'text-onion-soft'}`}>
+        <p id={noteId} className={`mt-1.5 text-sm ${error ? 'font-semibold text-alert' : 'text-ink-soft'}`}>
           {error || hint}
         </p>
       )}
@@ -67,12 +67,12 @@ export const Switch: React.FC<SwitchProps> = ({ checked, onChange, label, hint }
   <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-4">
     <span>
       <span className="block font-semibold">{label}</span>
-      {hint && <span className="block text-sm text-onion-soft">{hint}</span>}
+      {hint && <span className="block text-sm text-ink-soft">{hint}</span>}
     </span>
     <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
     <span
       aria-hidden="true"
-      className="relative h-8 w-14 shrink-0 rounded-full bg-onion-soft transition-colors after:absolute after:left-1 after:top-1 after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-leaf peer-checked:after:translate-x-6 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-onion"
+      className="relative h-8 w-14 shrink-0 rounded-full bg-ink-soft transition-colors after:absolute after:left-1 after:top-1 after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-leaf peer-checked:after:translate-x-6 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
     />
   </label>
 );

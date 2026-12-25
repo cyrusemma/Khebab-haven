@@ -18,7 +18,7 @@ export const StaffSettings: React.FC = () => {
         addToast('Settings saved');
       }}
     >
-      <h1 className="-mb-4 text-3xl font-extrabold">Settings</h1>
+      <h1 className="-mb-4 text-3xl font-bold">Settings</h1>
 
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-bold">Taking orders</h2>

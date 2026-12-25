@@ -9,8 +9,8 @@ export const OrdersPage: React.FC = () => {
   if (orders.length === 0) {
     return (
       <div className="page flex flex-col items-start gap-4 py-16">
-        <h1 className="text-3xl font-extrabold md:text-4xl">No orders yet</h1>
-        <p className="text-onion-soft">When you order from this phone or computer, you can find it here.</p>
+        <h1 className="text-3xl font-bold md:text-4xl">No orders yet</h1>
+        <p className="text-ink-soft">When you order from this phone or computer, you can find it here.</p>
         <a href="#/" className="btn-primary">
           See the menu
         </a>
@@ -20,18 +20,18 @@ export const OrdersPage: React.FC = () => {
 
   return (
     <div className="page max-w-3xl py-8 md:py-12">
-      <h1 className="text-3xl font-extrabold md:text-4xl">Your orders</h1>
-      <ul className="mt-4 divide-y divide-onion-line">
+      <h1 className="text-3xl font-bold md:text-4xl">Your orders</h1>
+      <ul className="mt-4 divide-y divide-ink-line">
         {orders.map((order) => (
           <li key={order.id} className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               {!usesWhatsApp && (
-                <p className={`font-bold ${isActive(order.status) ? 'text-leaf' : 'text-onion-soft'}`}>{statusLabel(order.status, order.orderType)}</p>
+                <p className={`font-bold ${isActive(order.status) ? 'text-leaf' : 'text-ink-soft'}`}>{statusLabel(order.status, order.orderType)}</p>
               )}
               <p className="mt-0.5 text-lg font-bold leading-snug">
                 {order.items.map((item) => `${item.quantity} × ${item.product.name}`).join(', ')}
               </p>
-              <p className="mt-0.5 text-onion-soft">
+              <p className="mt-0.5 text-ink-soft">
                 {formatPrice(order.total)}, {formatDateTime(order.createdAt)}
               </p>
             </div>

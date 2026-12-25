@@ -34,7 +34,7 @@ const OfflineNotice: React.FC = () => {
   }, []);
   if (isOnline) return null;
   return (
-    <p role="status" className="bg-onion px-4 py-2 text-center text-sm font-semibold text-white">
+    <p role="status" className="bg-ink px-4 py-2 text-center text-sm font-semibold text-white">
       You’re offline. You can still look through the menu.
     </p>
   );

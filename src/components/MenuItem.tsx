@@ -3,42 +3,55 @@ import { Plus } from 'lucide-react';
 import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
 import { formatPrice } from '../utils/formatters';
-import { FoodArt } from './FoodArt';
 
-/** The whole tile is the button's target, so there is one tab stop and a big touch area. */
-export const MenuItem: React.FC<{ product: Product; featured?: boolean }> = ({ product, featured }) => {
+type Layout = 'card' | 'row' | 'featured';
+
+const ITEM: Record<Layout, string> = {
+  card: 'flex-row-reverse sm:flex-col',
+  row: 'flex-row-reverse',
+  featured: 'flex-col sm:col-span-2 lg:row-span-2'
+};
+const PHOTO: Record<Layout, string> = {
+  card: 'h-28 w-28 sm:aspect-[4/3] sm:h-auto sm:w-full',
+  row: 'h-28 w-28',
+  featured: 'aspect-[3/2] w-full lg:aspect-auto lg:min-h-0 lg:flex-1'
+};
+
+/** The button is the one tab stop. Its click bubbles to the tile, which is tappable all over. */
+export const MenuItem: React.FC<{ product: Product; layout: Layout }> = ({ product, layout }) => {
   const { setSelectedProduct } = useStore();
   const soldOut = !product.isAvailable;
 
   return (
-    <li className={`group relative flex flex-col ${featured ? 'md:col-span-2 md:flex-row lg:row-span-2 md:gap-6 md:rounded-3xl md:bg-onion md:text-white' : ''}`}>
-      <div
-        className={`overflow-hidden ${soldOut ? 'opacity-50 grayscale' : ''} ${
-          featured
-            ? 'h-52 rounded-2xl bg-onion md:h-auto md:min-h-64 md:flex-1 md:rounded-3xl'
-            : 'h-32 rounded-2xl bg-kiosk-pale transition-colors group-hover:bg-kiosk'
-        }`}
-      >
-        <FoodArt product={product} />
+    <li onClick={soldOut ? undefined : () => setSelectedProduct(product)} className={`flex gap-4 ${ITEM[layout]} ${soldOut ? '' : 'cursor-pointer'}`}>
+      <div className={`relative shrink-0 ${product.image ? PHOTO[layout] : 'w-11'}`}>
+        {product.image && (
+          <img
+            src={product.image}
+            alt=""
+            loading="lazy"
+            className={`absolute inset-0 h-full w-full rounded-2xl object-cover ${soldOut ? 'opacity-50 grayscale' : ''}`}
+          />
+        )}
+        {!soldOut && (
+          <button
+            type="button"
+            aria-label={`Add ${product.name}`}
+            className={`absolute flex items-center justify-center rounded-full bg-ember text-white shadow-md transition-colors hover:bg-ember-dark ${
+              !product.image ? 'right-0 top-0 h-11 w-11' : layout === 'featured' ? 'bottom-2 right-2 h-11 w-11' : 'bottom-1.5 right-1.5 h-9 w-9 sm:bottom-2 sm:right-2 sm:h-11 sm:w-11'
+            }`}
+          >
+            <Plus size={22} strokeWidth={2.5} />
+          </button>
+        )}
       </div>
-      <div className={`flex flex-1 flex-col pt-3 ${featured ? 'md:justify-center md:p-6 md:pl-0' : ''}`}>
-        <h3 className={featured ? 'font-sign text-xl leading-tight md:text-2xl' : 'text-lg font-bold leading-snug'}>{product.name}</h3>
-        <p className={`mt-1 max-w-prose flex-1 text-onion-soft ${featured ? 'md:flex-none md:text-white/85' : ''}`}>{product.description}</p>
-        <div className={`mt-3 flex items-center justify-between ${featured ? 'md:mt-6' : ''}`}>
-          <span className={`font-extrabold tabular-nums ${featured ? 'text-2xl' : 'text-lg'}`}>{formatPrice(product.basePrice)}</span>
-          {soldOut ? (
-            <span className="flex min-h-[44px] items-center font-semibold">Sold out</span>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setSelectedProduct(product)}
-              aria-label={`Add ${product.name}`}
-              className="btn-primary btn-small after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-onion"
-            >
-              <Plus size={18} strokeWidth={3} /> Add
-            </button>
-          )}
-        </div>
+      <div className={`min-w-0 flex-1 ${layout === 'row' ? '' : 'sm:flex-none'}`}>
+        <h3 className={`font-semibold leading-snug ${layout === 'featured' ? 'text-xl md:text-2xl' : 'text-lg'}`}>{product.name}</h3>
+        <p className="mt-1 max-w-prose leading-snug text-ink-soft">{product.description}</p>
+        <p className="mt-2 font-semibold tabular-nums">
+          {formatPrice(product.basePrice)}
+          {soldOut && <span className="ml-3 text-alert">Sold out</span>}
+        </p>
       </div>
     </li>
   );
